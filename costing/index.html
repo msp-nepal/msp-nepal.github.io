@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSP costing tool Nepal</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="A draft budget calculator for the IASC MHPSS Minimum Service Package, set up for Nepal. Users enter the population covered, communities and organisations, choose MSP activities, and adjust unit costs and quantities; totals update in Nepali rupees and US dollars by activity and resource type. Every default value carries a source label. Similar to a costing spreadsheet or budget estimator.">
+<style>
+:root{color-scheme:light dark;--navy:#0A242D;--teal:#41B7B2;--teal2:#1E857F;--red:#CF5C4E;--green:#66AA6E;--purple:#7C3781;
+--bg:light-dark(#F3F7F8,#0d1a1f);--card:light-dark(#fff,#132830);--ink:light-dark(#22303C,#e6eef0);--mut:light-dark(#5B6B75,#9fb2b8);--line:light-dark(#D9E3E6,#24404a);--soft:light-dark(#E4F4F3,#16363a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Aptos,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em;font-weight:600}h2{font-size:24px}h3{font-size:18px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+button,input,select{font:inherit;font-size:16px}
+input[type=number],input[type=text]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button{cursor:pointer;border:1px solid var(--teal2);background:var(--card);color:var(--teal2);border-radius:8px;padding:8px 14px;min-height:44px}
+button.pri{background:var(--teal2);color:#fff}
+.mut{color:var(--mut)}.sm{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:9em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff}
+header .wrap{display:flex;gap:18px;align-items:center;padding-block:22px}
+header .logo{width:64px;height:64px;border-radius:50%;background:#fff;padding:6px;flex:none}
+header h1{font-size:clamp(26px,4vw,40px);margin:0}
+header p{margin:4px 0 0;color:#cfe3e6;font-size:15px}
+.draft{background:var(--red);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+</style>
+<header><div class="wrap">
+<img class="logo" alt="MHPSS Minimum Service Package logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNTMzcHgiIGhlaWdodD0iNTMzcHgiIHZpZXdCb3g9IjAgMCA1MzMgNTMzIiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPCEtLSBHZW5lcmF0b3I6IFNrZXRjaCA2MiAoOTEzOTApIC0gaHR0cHM6Ly9za2V0Y2guY29tIC0tPgogICAgPHRpdGxlPkdyb3VwPC90aXRsZT4KICAgIDxkZXNjPkNyZWF0ZWQgd2l0aCBTa2V0Y2guPC9kZXNjPgogICAgPGcgaWQ9IlBhZ2UtMSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkFydGJvYXJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOTUuMDAwMDAwLCAtMzAuMDAwMDAwKSI+CiAgICAgICAgICAgIDxnIGlkPSJHcm91cCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTUuMDAwMDAwLCAzMC4wMDAwMDApIj4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xNDUuMjQyNTk0LDI3NC41OTgwMTYgQzE0NC41OTI1OTQsMjczLjA5ODAxNiAxNDMuNzQyNTk0LDI3MS4wOTgwMTYgMTQyLjY3MjU5NCwyNjguNjk3MDE2IEMxNDEuNjAyNTk0LDI2Ni4yOTgwMTYgMTQwLjQ1MjU5NCwyNjMuNjk4MDE2IDEzOS4yMzI1OTQsMjYwLjg5ODAxNiBDMTM4LjAwMjU5NCwyNTguMTk3MDE2IDEzNi42OTI1OTQsMjU1LjI5ODAxNiAxMzUuMzAyNTk0LDI1Mi4zOTgwMTYgQzEzMy45MDI1OTQsMjQ5LjM5ODAxNiAxMzIuNTkyNTk0LDI0Ni41OTgwMTYgMTMxLjM3MjU5NCwyNDMuOTk3MDE2IEMxMzAuMTQyNTk0LDI0MS4zOTgwMTYgMTI4Ljk5MjU5NCwyMzkuMDk4MDE2IDEyNy45MjI1OTQsMjM2Ljk5NzAxNiBDMTI2Ljg1MjU5NCwyMzQuODk3MDE2IDEyNi4wMDI1OTQsMjMzLjI5ODAxNiAxMjUuMzUyNTk0LDIzMi4xOTgwMTYgQzEyNC42NDI1OTQsMjM5Ljg5ODAxNiAxMjQuMDYyNTk0LDI0OC4wOTgwMTYgMTIzLjYwMjU5NCwyNTYuOTk3MDE2IEMxMjMuMTUyNTk0LDI2NS44OTgwMTYgMTIyLjc2MjU5NCwyNzQuODk4MDE2IDEyMi40NDI1OTQsMjgzLjg5ODAxNiBMMTEzLjIyMjU5NCwyODMuODk4MDE2IEMxMTMuNDgyNTk0LDI3OC4wOTgwMTYgMTEzLjc3MjU5NCwyNzIuMjk4MDE2IDExNC4wOTI1OTQsMjY2LjI5ODAxNiBDMTE0LjQyMjU5NCwyNjAuMzk3MDE2IDExNC43OTI1OTQsMjU0LjU5ODAxNiAxMTUuMjEyNTk0LDI0OC44OTgwMTYgQzExNS42MzI1OTQsMjQzLjA5ODAxNiAxMTYuMDgyNTk0LDIzNy41OTgwMTYgMTE2LjU3MjU5NCwyMzIuMDk4MDE2IEMxMTcuMDUyNTk0LDIyNi42OTcwMTYgMTE3LjU5MjU5NCwyMjEuNTk4MDE2IDExOC4xNzI1OTQsMjE2LjY5ODAxNiBMMTI2LjQyMjU5NCwyMTYuNjk4MDE2IEMxMjguMTYyNTk0LDIxOS41OTgwMTYgMTMwLjA0MjU5NCwyMjIuODk3MDE2IDEzMi4wNTI1OTQsMjI2Ljc5ODAxNiBDMTM0LjA1MjU5NCwyMzAuNjk4MDE2IDEzNi4wNjI1OTQsMjM0LjY5ODAxNiAxMzguMDYyNTk0LDIzOC45OTcwMTYgQzE0MC4wNzI1OTQsMjQzLjE5NzAxNiAxNDIuMDEyNTk0LDI0Ny4zOTgwMTYgMTQzLjg4MjU5NCwyNTEuNjk4MDE2IEMxNDUuNzYyNTk0LDI1NS44OTcwMTYgMTQ3LjQ3MjU5NCwyNTkuNzk4MDE2IDE0OS4wMzI1OTQsMjYzLjI5ODAxNiBDMTUwLjU4MjU5NCwyNTkuNzk4MDE2IDE1Mi4yOTI1OTQsMjU1Ljg5NzAxNiAxNTQuMTcyNTk0LDI1MS42OTgwMTYgQzE1Ni4wNDI1OTQsMjQ3LjM5ODAxNiAxNTcuOTgyNTk0LDI0My4xOTcwMTYgMTU5Ljk5MjU5NCwyMzguOTk3MDE2IEMxNjEuOTkyNTk0LDIzNC42OTgwMTYgMTY0LjAwMjU5NCwyMzAuNjk4MDE2IDE2Ni4wMTI1OTQsMjI2Ljc5ODAxNiBDMTY4LjAxMjU5NCwyMjIuODk3MDE2IDE2OS44OTI1OTQsMjE5LjU5ODAxNiAxNzEuNjMyNTk0LDIxNi42OTgwMTYgTDE3OS44ODI1OTQsMjE2LjY5ODAxNiBDMTgyLjA4MjU5NCwyMzguMzk4MDE2IDE4My43MzI1OTQsMjYwLjc5ODAxNiAxODQuODMyNTk0LDI4My44OTgwMTYgTDE3NS42MTI1OTQsMjgzLjg5ODAxNiBDMTc1LjI5MjU5NCwyNzQuODk4MDE2IDE3NC45MDI1OTQsMjY1Ljg5ODAxNiAxNzQuNDUyNTk0LDI1Ni45OTcwMTYgQzE3My45OTI1OTQsMjQ4LjA5ODAxNiAxNzMuNDEyNTk0LDIzOS44OTgwMTYgMTcyLjcwMjU5NCwyMzIuMTk4MDE2IEMxNzIuMDUyNTk0LDIzMy4yOTgwMTYgMTcxLjIwMjU5NCwyMzQuODk3MDE2IDE3MC4xMzI1OTQsMjM2Ljk5NzAxNiBDMTY5LjA2MjU5NCwyMzkuMDk4MDE2IDE2Ny45MTI1OTQsMjQxLjM5ODAxNiAxNjYuNjkyNTk0LDI0My45OTcwMTYgQzE2NS40NjI1OTQsMjQ2LjU5ODAxNiAxNjQuMTUyNTk0LDI0OS4zOTgwMTYgMTYyLjc2MjU5NCwyNTIuMzk4MDE2IEMxNjEuMzYyNTk0LDI1NS4yOTgwMTYgMTYwLjA1MjU5NCwyNTguMTk3MDE2IDE1OC44MzI1OTQsMjYwLjg5ODAxNiBDMTU3LjYwMjU5NCwyNjMuNjk4MDE2IDE1Ni40NTI1OTQsMjY2LjI5ODAxNiAxNTUuMzgyNTk0LDI2OC42OTcwMTYgQzE1NC4zMTI1OTQsMjcxLjA5ODAxNiAxNTMuNDYyNTk0LDI3My4wOTgwMTYgMTUyLjgxMjU5NCwyNzQuNTk4MDE2IEwxNDUuMjQyNTk0LDI3NC41OTgwMTYiIGlkPSJGaWxsLTUwMSIgZmlsbD0iIzBBMjQyRCI+PC9wYXRoPgogICAgICAgICAgICAgICAgPHBvbHlsaW5lIGlkPSJGaWxsLTUwMiIgZmlsbD0iIzBBMjQyRCIgcG9pbnRzPSIyNDEuODgyNTk0IDIxNi42OTgwMTYgMjUxLjMwMjU5NCAyMTYuNjk4MDE2IDI1MS4zMDI1OTQgMjgzLjg5ODAxNiAyNDEuODgyNTk0IDI4My44OTgwMTYgMjQxLjg4MjU5NCAyNTIuODk3MDE2IDIwOC45OTI1OTQgMjUyLjg5NzAxNiAyMDguOTkyNTk0IDI4My44OTgwMTYgMTk5LjU4MjU5NCAyODMuODk4MDE2IDE5OS41ODI1OTQgMjE2LjY5ODAxNiAyMDguOTkyNTk0IDIxNi42OTgwMTYgMjA4Ljk5MjU5NCAyNDQuNjk3MDE2IDI0MS44ODI1OTQgMjQ0LjY5NzAxNiAyNDEuODgyNTk0IDIxNi42OTgwMTYiPjwvcG9seWxpbmU+CiAgICAgICAgICAgICAgICA8cGF0aCBkPSJNMjg2LjYxMjU5NCwyMjQuMjk4MDE2IEMyODIuNjAyNTk0LDIyNC4yOTgwMTYgMjc5LjUzMjU5NCwyMjQuMzk3MDE2IDI3Ny40MDI1OTQsMjI0LjU5ODAxNiBMMjc3LjQwMjU5NCwyNTAuOTk3MDE2IEwyODQuNDgyNTk0LDI1MC45OTcwMTYgQzI4Ny43MTI1OTQsMjUwLjk5NzAxNiAyOTAuNjIyNTk0LDI1MC42OTcwMTYgMjkzLjIxMjU5NCwyNTAuMjk4MDE2IEMyOTUuODAyNTk0LDI0OS44OTcwMTYgMjk3Ljk4MjU5NCwyNDkuMTk3MDE2IDI5OS43NjI1OTQsMjQ4LjE5ODAxNiBDMzAxLjU0MjU5NCwyNDcuMTk4MDE2IDMwMi45MTI1OTQsMjQ1Ljc5ODAxNiAzMDMuODgyNTk0LDI0NC4wOTgwMTYgQzMwNC44NjI1OTQsMjQyLjI5ODAxNiAzMDUuMzQyNTk0LDI0MC4wOTgwMTYgMzA1LjM0MjU5NCwyMzcuMzk4MDE2IEMzMDUuMzQyNTk0LDIzNC43OTgwMTYgMzA0Ljg0MjU5NCwyMzIuNTk4MDE2IDMwMy44NDI1OTQsMjMwLjk5NzAxNiBDMzAyLjgzMjU5NCwyMjkuMjk4MDE2IDMwMS40NzI1OTQsMjI3Ljg5ODAxNiAyOTkuNzYyNTk0LDIyNi44OTgwMTYgQzI5OC4wNTI1OTQsMjI1Ljg5NzAxNiAyOTYuMDYyNTk0LDIyNS4xOTcwMTYgMjkzLjc5MjU5NCwyMjQuODk4MDE2IEMyOTEuNTMyNTk0LDIyNC40OTcwMTYgMjg5LjE0MjU5NCwyMjQuMjk4MDE2IDI4Ni42MTI1OTQsMjI0LjI5ODAxNiBaIE0yODUuODQyNTk0LDIxNS45OTcwMTYgQzI5NS4yODI1OTQsMjE1Ljk5NzAxNiAzMDIuNTQyNTk0LDIxNy43OTgwMTYgMzA3LjYyMjU5NCwyMjEuMzk3MDE2IEMzMTIuNzAyNTk0LDIyNC45OTcwMTYgMzE1LjI0MjU5NCwyMzAuMzk3MDE2IDMxNS4yNDI1OTQsMjM3LjQ5NzAxNiBDMzE1LjI0MjU5NCwyNDEuMjk4MDE2IDMxNC41NDI1OTQsMjQ0LjY5NzAxNiAzMTMuMTUyNTk0LDI0Ny4zOTgwMTYgQzMxMS43NjI1OTQsMjUwLjE5ODAxNiAzMDkuNzYyNTk0LDI1Mi4zOTgwMTYgMzA3LjE0MjU5NCwyNTQuMDk4MDE2IEMzMDQuNTIyNTk0LDI1NS43OTgwMTYgMzAxLjMzMjU5NCwyNTcuMDk4MDE2IDI5Ny41ODI1OTQsMjU3Ljc5ODAxNiBDMjkzLjgzMjU5NCwyNTguNTk4MDE2IDI4OS41OTI1OTQsMjU4Ljk5NzAxNiAyODQuODcyNTk0LDI1OC45OTcwMTYgTDI3Ny40MDI1OTQsMjU4Ljk5NzAxNiBMMjc3LjQwMjU5NCwyODMuODk4MDE2IEwyNjcuOTgyNTk0LDI4My44OTgwMTYgTDI2Ny45ODI1OTQsMjE3LjY5NzAxNiBDMjcwLjYzMjU5NCwyMTYuOTk3MDE2IDI3My41OTI1OTQsMjE2LjU5ODAxNiAyNzYuODYyNTk0LDIxNi4zOTgwMTYgQzI4MC4xMzI1OTQsMjE2LjA5ODAxNiAyODMuMTIyNTk0LDIxNS45OTcwMTYgMjg1Ljg0MjU5NCwyMTUuOTk3MDE2IEwyODUuODQyNTk0LDIxNS45OTcwMTYgWiIgaWQ9IkZpbGwtNTAzIiBmaWxsPSIjMEEyNDJEIj48L3BhdGg+CiAgICAgICAgICAgICAgICA8cGF0aCBkPSJNMzQyLjYwMjU5NCwyNzcuMjk4MDE2IEMzNTIuNDMyNTk0LDI3Ny4yOTgwMTYgMzU3LjM1MjU5NCwyNzMuODk3MDE2IDM1Ny4zNTI1OTQsMjY3LjE5NzAxNiBDMzU3LjM1MjU5NCwyNjUuMDk4MDE2IDM1Ni45MTI1OTQsMjYzLjI5ODAxNiAzNTYuMDQyNTk0LDI2MS44OTcwMTYgQzM1NS4xNjI1OTQsMjYwLjM5NzAxNiAzNTMuOTgyNTk0LDI1OS4xOTgwMTYgMzUyLjUwMjU5NCwyNTguMDk4MDE2IEMzNTEuMDEyNTk0LDI1Ni45OTcwMTYgMzQ5LjMxMjU5NCwyNTYuMDk4MDE2IDM0Ny40MDI1OTQsMjU1LjI5ODAxNiBDMzQ1LjQ5MjU5NCwyNTQuNDk3MDE2IDM0My40NzI1OTQsMjUzLjc5ODAxNiAzNDEuMzQyNTk0LDI1Mi45OTcwMTYgQzMzOC44ODI1OTQsMjUyLjE5NzAxNiAzMzYuNTUyNTk0LDI1MS4xOTgwMTYgMzM0LjM1MjU5NCwyNTAuMDk4MDE2IEMzMzIuMTUyNTk0LDI0OS4wOTgwMTYgMzMwLjI0MjU5NCwyNDcuNzk4MDE2IDMyOC42MzI1OTQsMjQ2LjI5ODAxNiBDMzI3LjAxMjU5NCwyNDQuODk4MDE2IDMyNS43MzI1OTQsMjQzLjE5NzAxNiAzMjQuNzkyNTk0LDI0MS4xOTgwMTYgQzMyMy44NjI1OTQsMjM5LjE5ODAxNiAzMjMuMzkyNTk0LDIzNi42OTgwMTYgMzIzLjM5MjU5NCwyMzMuODk4MDE2IEMzMjMuMzkyNTk0LDIyNy45OTcwMTYgMzI1LjM5MjU5NCwyMjMuMzk4MDE2IDMyOS40MDI1OTQsMjIwLjA5ODAxNiBDMzMzLjQxMjU5NCwyMTYuNzk4MDE2IDMzOC45NDI1OTQsMjE1LjE5ODAxNiAzNDUuOTkyNTk0LDIxNS4xOTgwMTYgQzM1MC4wNzI1OTQsMjE1LjE5ODAxNiAzNTMuNzcyNTk0LDIxNS41OTgwMTYgMzU3LjEwMjU5NCwyMTYuNDk3MDE2IEMzNjAuNDQyNTk0LDIxNy4yOTgwMTYgMzYyLjg4MjU5NCwyMTguMjk4MDE2IDM2NC40MzI1OTQsMjE5LjI5ODAxNiBMMzYxLjQyMjU5NCwyMjYuOTk3MDE2IEMzNjAuMDYyNTk0LDIyNi4wOTgwMTYgMzU4LjA0MjU5NCwyMjUuMjk4MDE2IDM1NS4zNjI1OTQsMjI0LjQ5NzAxNiBDMzUyLjY3MjU5NCwyMjMuNjk3MDE2IDM0OS41NTI1OTQsMjIzLjI5ODAxNiAzNDUuOTkyNTk0LDIyMy4yOTgwMTYgQzM0NC4xODI1OTQsMjIzLjI5ODAxNiAzNDIuNTAyNTk0LDIyMy40OTcwMTYgMzQwLjk1MjU5NCwyMjMuODk4MDE2IEMzMzkuNDAyNTk0LDIyNC4yOTgwMTYgMzM4LjA0MjU5NCwyMjQuODk4MDE2IDMzNi44NzI1OTQsMjI1LjU5ODAxNiBDMzM1LjcxMjU5NCwyMjYuMzk4MDE2IDMzNC43OTI1OTQsMjI3LjM5NzAxNiAzMzQuMTEyNTk0LDIyOC41OTgwMTYgQzMzMy40MzI1OTQsMjI5Ljc5ODAxNiAzMzMuMDkyNTk0LDIzMS4xOTcwMTYgMzMzLjA5MjU5NCwyMzIuNzk4MDE2IEMzMzMuMDkyNTk0LDIzNC41OTgwMTYgMzMzLjQ0MjU5NCwyMzYuMDk4MDE2IDMzNC4xNjI1OTQsMjM3LjM5ODAxNiBDMzM0Ljg3MjU5NCwyMzguNTk4MDE2IDMzNS44NzI1OTQsMjM5LjY5ODAxNiAzMzcuMTcyNTk0LDI0MC41OTgwMTYgQzMzOC40NjI1OTQsMjQxLjU5ODAxNiAzMzkuOTYyNTk0LDI0Mi4zOTcwMTYgMzQxLjY4MjU5NCwyNDMuMTk3MDE2IEMzNDMuMzkyNTk0LDI0My45OTcwMTYgMzQ1LjI4MjU5NCwyNDQuNjk3MDE2IDM0Ny4zNTI1OTQsMjQ1LjQ5NzAxNiBDMzUwLjI2MjU5NCwyNDYuNjk4MDE2IDM1Mi45MzI1OTQsMjQ3Ljg5ODAxNiAzNTUuMzYyNTk0LDI0OC45OTcwMTYgQzM1Ny43ODI1OTQsMjUwLjE5ODAxNiAzNTkuODkyNTk0LDI1MS41OTgwMTYgMzYxLjY3MjU5NCwyNTMuMTk4MDE2IEMzNjMuNDQyNTk0LDI1NC43OTgwMTYgMzY0LjgyMjU5NCwyNTYuNjk3MDE2IDM2NS43OTI1OTQsMjU4Ljk5NzAxNiBDMzY2Ljc2MjU5NCwyNjEuMTk3MDE2IDM2Ny4yNDI1OTQsMjYzLjg5ODAxNiAzNjcuMjQyNTk0LDI2Ny4wOTgwMTYgQzM2Ny4yNDI1OTQsMjcyLjg5ODAxNiAzNjUuMDkyNTk0LDI3Ny40OTcwMTYgMzYwLjc5MjU5NCwyODAuNTk4MDE2IEMzNTYuNDkyNTk0LDI4My43OTgwMTYgMzUwLjQyMjU5NCwyODUuMzk4MDE2IDM0Mi42MDI1OTQsMjg1LjM5ODAxNiBDMzM5Ljk1MjU5NCwyODUuMzk4MDE2IDMzNy41MDI1OTQsMjg1LjE5NzAxNiAzMzUuMjcyNTk0LDI4NC44OTgwMTYgQzMzMy4wNDI1OTQsMjg0LjQ5NzAxNiAzMzEuMDUyNTk0LDI4NC4wOTgwMTYgMzI5LjMxMjU5NCwyODMuNTk4MDE2IEMzMjcuNTYyNTk0LDI4My4wOTgwMTYgMzI2LjA2MjU5NCwyODIuNTk4MDE2IDMyNC43OTI1OTQsMjgyLjA5ODAxNiBDMzIzLjUzMjU5NCwyODEuNDk3MDE2IDMyMi41NTI1OTQsMjgwLjk5NzAxNiAzMjEuODMyNTk0LDI4MC41OTgwMTYgTDMyNC42NTI1OTQsMjcyLjg5ODAxNiBDMzI2LjE0MjU5NCwyNzMuNjk4MDE2IDMyOC40MDI1OTQsMjc0LjY5NzAxNiAzMzEuNDQyNTk0LDI3NS42OTgwMTYgQzMzNC40ODI1OTQsMjc2LjY5ODAxNiAzMzguMjAyNTk0LDI3Ny4yOTgwMTYgMzQyLjYwMjU5NCwyNzcuMjk4MDE2IiBpZD0iRmlsbC01MDQiIGZpbGw9IiMwQTI0MkQiPjwvcGF0aD4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0zOTQuMjIyNTk0LDI3Ny4yOTgwMTYgQzQwNC4wNTI1OTQsMjc3LjI5ODAxNiA0MDguOTcyNTk0LDI3My44OTcwMTYgNDA4Ljk3MjU5NCwyNjcuMTk3MDE2IEM0MDguOTcyNTk0LDI2NS4wOTgwMTYgNDA4LjUzMjU5NCwyNjMuMjk4MDE2IDQwNy42NjI1OTQsMjYxLjg5NzAxNiBDNDA2Ljc4MjU5NCwyNjAuMzk3MDE2IDQwNS42MDI1OTQsMjU5LjE5ODAxNiA0MDQuMTIyNTk0LDI1OC4wOTgwMTYgQzQwMi42MzI1OTQsMjU2Ljk5NzAxNiA0MDAuOTMyNTk0LDI1Ni4wOTgwMTYgMzk5LjAyMjU5NCwyNTUuMjk4MDE2IEMzOTcuMTEyNTk0LDI1NC40OTcwMTYgMzk1LjA5MjU5NCwyNTMuNzk4MDE2IDM5Mi45NjI1OTQsMjUyLjk5NzAxNiBDMzkwLjUwMjU5NCwyNTIuMTk3MDE2IDM4OC4xNzI1OTQsMjUxLjE5ODAxNiAzODUuOTcyNTk0LDI1MC4wOTgwMTYgQzM4My43NzI1OTQsMjQ5LjA5ODAxNiAzODEuODYyNTk0LDI0Ny43OTgwMTYgMzgwLjI1MjU5NCwyNDYuMjk4MDE2IEMzNzguNjMyNTk0LDI0NC44OTgwMTYgMzc3LjM1MjU5NCwyNDMuMTk3MDE2IDM3Ni40MTI1OTQsMjQxLjE5ODAxNiBDMzc1LjQ4MjU5NCwyMzkuMTk4MDE2IDM3NS4wMTI1OTQsMjM2LjY5ODAxNiAzNzUuMDEyNTk0LDIzMy44OTgwMTYgQzM3NS4wMTI1OTQsMjI3Ljk5NzAxNiAzNzcuMDEyNTk0LDIyMy4zOTgwMTYgMzgxLjAyMjU5NCwyMjAuMDk4MDE2IEMzODUuMDMyNTk0LDIxNi43OTgwMTYgMzkwLjU2MjU5NCwyMTUuMTk4MDE2IDM5Ny42MjI1OTQsMjE1LjE5ODAxNiBDNDAxLjY5MjU5NCwyMTUuMTk4MDE2IDQwNS4zOTI1OTQsMjE1LjU5ODAxNiA0MDguNzMyNTk0LDIxNi40OTcwMTYgQzQxMi4wNjI1OTQsMjE3LjI5ODAxNiA0MTQuNTAyNTk0LDIxOC4yOTgwMTYgNDE2LjA1MjU5NCwyMTkuMjk4MDE2IEw0MTMuMDQyNTk0LDIyNi45OTcwMTYgQzQxMS42ODI1OTQsMjI2LjA5ODAxNiA0MDkuNjYyNTk0LDIyNS4yOTgwMTYgNDA2Ljk4MjU5NCwyMjQuNDk3MDE2IEM0MDQuMjkyNTk0LDIyMy42OTcwMTYgNDAxLjE3MjU5NCwyMjMuMjk4MDE2IDM5Ny42MjI1OTQsMjIzLjI5ODAxNiBDMzk1LjgwMjU5NCwyMjMuMjk4MDE2IDM5NC4xMjI1OTQsMjIzLjQ5NzAxNiAzOTIuNTcyNTk0LDIyMy44OTgwMTYgQzM5MS4wMjI1OTQsMjI0LjI5ODAxNiAzODkuNjYyNTk0LDIyNC44OTgwMTYgMzg4LjQ5MjU5NCwyMjUuNTk4MDE2IEMzODcuMzMyNTk0LDIyNi4zOTgwMTYgMzg2LjQxMjU5NCwyMjcuMzk3MDE2IDM4NS43MzI1OTQsMjI4LjU5ODAxNiBDMzg1LjA1MjU5NCwyMjkuNzk4MDE2IDM4NC43MTI1OTQsMjMxLjE5NzAxNiAzODQuNzEyNTk0LDIzMi43OTgwMTYgQzM4NC43MTI1OTQsMjM0LjU5ODAxNiAzODUuMDYyNTk0LDIzNi4wOTgwMTYgMzg1Ljc4MjU5NCwyMzcuMzk4MDE2IEMzODYuNDkyNTk0LDIzOC41OTgwMTYgMzg3LjQ5MjU5NCwyMzkuNjk4MDE2IDM4OC43OTI1OTQsMjQwLjU5ODAxNiBDMzkwLjA4MjU5NCwyNDEuNTk4MDE2IDM5MS41ODI1OTQsMjQyLjM5NzAxNiAzOTMuMzAyNTk0LDI0My4xOTcwMTYgQzM5NS4wMTI1OTQsMjQzLjk5NzAxNiAzOTYuOTAyNTk0LDI0NC42OTcwMTYgMzk4Ljk3MjU5NCwyNDUuNDk3MDE2IEM0MDEuODgyNTk0LDI0Ni42OTgwMTYgNDA0LjU1MjU5NCwyNDcuODk4MDE2IDQwNi45ODI1OTQsMjQ4Ljk5NzAxNiBDNDA5LjQwMjU5NCwyNTAuMTk4MDE2IDQxMS41MTI1OTQsMjUxLjU5ODAxNiA0MTMuMjkyNTk0LDI1My4xOTgwMTYgQzQxNS4wNjI1OTQsMjU0Ljc5ODAxNiA0MTYuNDQyNTk0LDI1Ni42OTcwMTYgNDE3LjQxMjU5NCwyNTguOTk3MDE2IEM0MTguMzgyNTk0LDI2MS4xOTcwMTYgNDE4Ljg2MjU5NCwyNjMuODk4MDE2IDQxOC44NjI1OTQsMjY3LjA5ODAxNiBDNDE4Ljg2MjU5NCwyNzIuODk4MDE2IDQxNi43MTI1OTQsMjc3LjQ5NzAxNiA0MTIuNDEyNTk0LDI4MC41OTgwMTYgQzQwOC4xMTI1OTQsMjgzLjc5ODAxNiA0MDIuMDUyNTk0LDI4NS4zOTgwMTYgMzk0LjIyMjU5NCwyODUuMzk4MDE2IEMzOTEuNTcyNTk0LDI4NS4zOTgwMTYgMzg5LjEyMjU5NCwyODUuMTk3MDE2IDM4Ni44OTI1OTQsMjg0Ljg5ODAxNiBDMzg0LjY2MjU5NCwyODQuNDk3MDE2IDM4Mi42NzI1OTQsMjg0LjA5ODAxNiAzODAuOTMyNTk0LDI4My41OTgwMTYgQzM3OS4xODI1OTQsMjgzLjA5ODAxNiAzNzcuNjgyNTk0LDI4Mi41OTgwMTYgMzc2LjQxMjU5NCwyODIuMDk4MDE2IEMzNzUuMTUyNTk0LDI4MS40OTcwMTYgMzc0LjE3MjU5NCwyODAuOTk3MDE2IDM3My40NTI1OTQsMjgwLjU5ODAxNiBMMzc2LjI3MjU5NCwyNzIuODk4MDE2IEMzNzcuNzYyNTk0LDI3My42OTgwMTYgMzgwLjAyMjU5NCwyNzQuNjk3MDE2IDM4My4wNjI1OTQsMjc1LjY5ODAxNiBDMzg2LjEwMjU5NCwyNzYuNjk4MDE2IDM4OS44MjI1OTQsMjc3LjI5ODAxNiAzOTQuMjIyNTk0LDI3Ny4yOTgwMTYiIGlkPSJGaWxsLTUwNSIgZmlsbD0iIzBBMjQyRCI+PC9wYXRoPgogICAgICAgICAgICAgICAgPHBhdGggZD0iTTE4Ni45MjI1OTQsMzAxLjI5ODAxNiBDMTg4LjA4MjU5NCwzMDMuMzk4MDE2IDE4OS40MzI1OTQsMzA1Ljk5NzAxNiAxOTAuOTUyNTk0LDMwOS4xOTcwMTYgQzE5Mi40ODI1OTQsMzEyLjI5ODAxNiAxOTQuMDcyNTk0LDMxNS42OTgwMTYgMTk1LjcyMjU5NCwzMTkuMjk4MDE2IEMxOTcuMzcyNTk0LDMyMi45OTcwMTYgMTk5LjAxMjU5NCwzMjYuNjk4MDE2IDIwMC42MzI1OTQsMzMwLjU5ODAxNiBDMjAyLjI1MjU5NCwzMzQuMzk4MDE2IDIwMy43ODI1OTQsMzM3Ljk5NzAxNiAyMDUuMjEyNTk0LDM0MS4yOTgwMTYgQzIwNi42MzI1OTQsMzM3Ljk5NzAxNiAyMDguMTYyNTk0LDMzNC4zOTgwMTYgMjA5Ljc4MjU5NCwzMzAuNTk4MDE2IEMyMTEuNDAyNTk0LDMyNi42OTgwMTYgMjEzLjA0MjU5NCwzMjIuOTk3MDE2IDIxNC42OTI1OTQsMzE5LjI5ODAxNiBDMjE2LjM0MjU5NCwzMTUuNjk4MDE2IDIxNy45MzI1OTQsMzEyLjI5ODAxNiAyMTkuNDYyNTk0LDMwOS4xOTcwMTYgQzIyMC45ODI1OTQsMzA1Ljk5NzAxNiAyMjIuMzMyNTk0LDMwMy4zOTgwMTYgMjIzLjUwMjU5NCwzMDEuMjk4MDE2IEwyMzcuMjcyNTk0LDMwMS4yOTgwMTYgQzIzNy45MjI1OTQsMzA1LjY5ODAxNiAyMzguNTIyNTk0LDMxMC42OTcwMTYgMjM5LjA3MjU5NCwzMTYuMTk4MDE2IEMyMzkuNjIyNTk0LDMyMS43OTgwMTYgMjQwLjEwMjU5NCwzMjcuNDk3MDE2IDI0MC41MzI1OTQsMzMzLjQ5NzAxNiBDMjQwLjk1MjU5NCwzMzkuNDk3MDE2IDI0MS4zMzI1OTQsMzQ1LjQ5NzAxNiAyNDEuNjkyNTk0LDM1MS40OTcwMTYgQzI0Mi4wNDI1OTQsMzU3LjQ5NzAxNiAyNDIuMzUyNTk0LDM2My4xOTcwMTYgMjQyLjYxMjU5NCwzNjguNDk2MDE2IEwyMjcuODYyNTk0LDM2OC40OTYwMTYgQzIyNy42NzI1OTQsMzYxLjk5NzAxNiAyMjcuNDEyNTk0LDM1NC43OTgwMTYgMjI3LjA5MjU5NCwzNDcuMDk4MDE2IEMyMjYuNzYyNTk0LDMzOS40OTcwMTYgMjI2LjI4MjU5NCwzMzEuNjk3MDE2IDIyNS42MzI1OTQsMzIzLjg5ODAxNiBDMjI0LjQ2MjU5NCwzMjYuNTk4MDE2IDIyMy4xNjI1OTQsMzI5LjU5ODAxNiAyMjEuNzQyNTk0LDMzMi44OTgwMTYgQzIyMC4zMTI1OTQsMzM2LjE5NzAxNiAyMTguOTAyNTk0LDMzOS40OTcwMTYgMjE3LjUwMjU5NCwzNDIuNzk4MDE2IEMyMTYuMTEyNTk0LDM0Ni4wOTgwMTYgMjE0Ljc2MjU5NCwzNDkuMTk4MDE2IDIxMy40NjI1OTQsMzUyLjE5ODAxNiBDMjEyLjE3MjU5NCwzNTUuMjk4MDE2IDIxMS4wNjI1OTQsMzU3Ljc5ODAxNiAyMTAuMTUyNTk0LDM1OS45OTcwMTYgTDE5OS41ODI1OTQsMzU5Ljk5NzAxNiBDMTk4LjY3MjU5NCwzNTcuNzk4MDE2IDE5Ny41NzI1OTQsMzU1LjI5ODAxNiAxOTYuMjcyNTk0LDM1Mi4xOTgwMTYgQzE5NC45NzI1OTQsMzQ5LjE5ODAxNiAxOTMuNjIyNTk0LDM0Ni4wOTgwMTYgMTkyLjIzMjU5NCwzNDIuNzk4MDE2IEMxOTAuODMyNTk0LDMzOS40OTcwMTYgMTg5LjQyMjU5NCwzMzYuMTk3MDE2IDE4Ny45OTI1OTQsMzMyLjg5ODAxNiBDMTg2LjU3MjU5NCwzMjkuNTk4MDE2IDE4NS4yNzI1OTQsMzI2LjU5ODAxNiAxODQuMTAyNTk0LDMyMy44OTgwMTYgQzE4My40NTI1OTQsMzMxLjY5NzAxNiAxODIuOTcyNTk0LDMzOS40OTcwMTYgMTgyLjY1MjU5NCwzNDcuMDk4MDE2IEMxODIuMzIyNTk0LDM1NC43OTgwMTYgMTgyLjA2MjU5NCwzNjEuOTk3MDE2IDE4MS44NzI1OTQsMzY4LjQ5NjAxNiBMMTY3LjEyMjU5NCwzNjguNDk2MDE2IEMxNjcuMzgyNTk0LDM2My4xOTcwMTYgMTY3LjY5MjU5NCwzNTcuNDk3MDE2IDE2OC4wNDI1OTQsMzUxLjQ5NzAxNiBDMTY4LjQwMjU5NCwzNDUuNDk3MDE2IDE2OC43OTI1OTQsMzM5LjQ5NzAxNiAxNjkuMjEyNTk0LDMzMy40OTcwMTYgQzE2OS42MzI1OTQsMzI3LjQ5NzAxNiAxNzAuMTEyNTk0LDMyMS43OTgwMTYgMTcwLjY2MjU5NCwzMTYuMTk4MDE2IEMxNzEuMjEyNTk0LDMxMC42OTcwMTYgMTcxLjgxMjU5NCwzMDUuNjk4MDE2IDE3Mi40NjI1OTQsMzAxLjI5ODAxNiBMMTg2LjkyMjU5NCwzMDEuMjk4MDE2IiBpZD0iRmlsbC01MDYiIGZpbGw9IiMwQTI0MkQiPjwvcGF0aD4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0yNzQuNDQyNTk0LDM1Ni44OTgwMTYgQzI3Ni41NzI1OTQsMzU2Ljg5ODAxNiAyNzguMzMyNTk0LDM1Ni43OTgwMTYgMjc5LjcyMjU5NCwzNTYuMzk3MDE2IEMyODEuMTIyNTk0LDM1Ni4wOTgwMTYgMjgyLjIzMjU5NCwzNTUuNTk4MDE2IDI4My4wNzI1OTQsMzU0Ljk5NjAxNiBDMjgzLjkxMjU5NCwzNTQuMjk4MDE2IDI4NC40OTI1OTQsMzUzLjU5ODAxNiAyODQuODIyNTk0LDM1Mi43OTgwMTYgQzI4NS4xNDI1OTQsMzUxLjg5NzAxNiAyODUuMzAyNTk0LDM1MC45OTcwMTYgMjg1LjMwMjU5NCwzNDkuOTk3MDE2IEMyODUuMzAyNTk0LDM0Ny43OTgwMTYgMjg0LjI3MjU5NCwzNDUuODk3MDE2IDI4Mi4yMDI1OTQsMzQ0LjQ5NjAxNiBDMjgwLjEzMjU5NCwzNDIuOTk2MDE2IDI3Ni41NzI1OTQsMzQxLjQ5NjAxNiAyNzEuNTMyNTk0LDMzOS43OTgwMTYgQzI2OS4zMzI1OTQsMzM4Ljk5NzAxNiAyNjcuMTMyNTk0LDMzOC4wOTgwMTYgMjY0LjkzMjU5NCwzMzcuMDk4MDE2IEMyNjIuNzMyNTk0LDMzNi4wOTgwMTYgMjYwLjc1MjU5NCwzMzQuNzk4MDE2IDI1OS4wMTI1OTQsMzMzLjI5ODAxNiBDMjU3LjI2MjU5NCwzMzEuNzk4MDE2IDI1NS44NDI1OTQsMzI5Ljk5NzAxNiAyNTQuNzQyNTk0LDMyNy43OTgwMTYgQzI1My42NDI1OTQsMzI1LjU5ODAxNiAyNTMuMDkyNTk0LDMyMi45OTcwMTYgMjUzLjA5MjU5NCwzMTkuODk4MDE2IEMyNTMuMDkyNTk0LDMxNi43OTgwMTYgMjUzLjY3MjU5NCwzMTMuOTk3MDE2IDI1NC44NDI1OTQsMzExLjQ5NzAxNiBDMjU2LjAwMjU5NCwzMDguOTk3MDE2IDI1Ny42NTI1OTQsMzA2Ljg5NzAxNiAyNTkuNzgyNTk0LDMwNS4wOTgwMTYgQzI2MS45MjI1OTQsMzAzLjM5ODAxNiAyNjQuNTEyNTk0LDMwMS45OTcwMTYgMjY3LjU1MjU5NCwzMDEuMDk4MDE2IEMyNzAuNTkyNTk0LDMwMC4xOTcwMTYgMjc0LjAyMjU5NCwyOTkuNjk4MDE2IDI3Ny44MzI1OTQsMjk5LjY5ODAxNiBDMjgyLjM2MjU5NCwyOTkuNjk4MDE2IDI4Ni4yNzI1OTQsMzAwLjE5NzAxNiAyODkuNTcyNTk0LDMwMS4xOTgwMTYgQzI5Mi44NzI1OTQsMzAyLjA5ODAxNiAyOTUuNTkyNTk0LDMwMy4xOTcwMTYgMjk3LjcyMjU5NCwzMDQuMzk4MDE2IEwyOTMuMzYyNTk0LDMxNi4yOTgwMTYgQzI5MS40ODI1OTQsMzE1LjI5ODAxNiAyODkuMzkyNTk0LDMxNC40OTcwMTYgMjg3LjEwMjU5NCwzMTMuNjk3MDE2IEMyODQuODAyNTk0LDMxMi45OTcwMTYgMjgyLjA0MjU5NCwzMTIuNTk4MDE2IDI3OC44MDI1OTQsMzEyLjU5ODAxNiBDMjc1LjE4MjU5NCwzMTIuNTk4MDE2IDI3Mi41ODI1OTQsMzEzLjA5ODAxNiAyNzAuOTkyNTk0LDMxNC4wOTgwMTYgQzI2OS40MTI1OTQsMzE1LjA5ODAxNiAyNjguNjEyNTk0LDMxNi41OTgwMTYgMjY4LjYxMjU5NCwzMTguNjk4MDE2IEMyNjguNjEyNTk0LDMxOS44OTgwMTYgMjY4LjkxMjU5NCwzMjAuOTk3MDE2IDI2OS40OTI1OTQsMzIxLjc5ODAxNiBDMjcwLjA3MjU5NCwzMjIuNjk3MDE2IDI3MC44OTI1OTQsMzIzLjM5NzAxNiAyNzEuOTYyNTk0LDMyNC4wOTgwMTYgQzI3My4wMzI1OTQsMzI0Ljc5ODAxNiAyNzQuMjYyNTk0LDMyNS4zOTgwMTYgMjc1LjY1MjU5NCwzMjUuODk4MDE2IEMyNzcuMDQyNTk0LDMyNi40OTcwMTYgMjc4LjU4MjU5NCwzMjcuMDk4MDE2IDI4MC4yNjI1OTQsMzI3LjU5ODAxNiBDMjgzLjc1MjU5NCwzMjguODk4MDE2IDI4Ni43OTI1OTQsMzMwLjE5NzAxNiAyODkuMzgyNTk0LDMzMS40OTcwMTYgQzI5MS45NzI1OTQsMzMyLjY5ODAxNiAyOTQuMTIyNTk0LDMzNC4xOTgwMTYgMjk1LjgzMjU5NCwzMzUuODk4MDE2IEMyOTcuNTUyNTk0LDMzNy41OTgwMTYgMjk4LjgyMjU5NCwzMzkuNDk3MDE2IDI5OS42NjI1OTQsMzQxLjc5ODAxNiBDMzAwLjUwMjU5NCwzNDQuMDk4MDE2IDMwMC45MzI1OTQsMzQ2Ljc5ODAxNiAzMDAuOTMyNTk0LDM1MC4wOTgwMTYgQzMwMC45MzI1OTQsMzU2LjI5ODAxNiAyOTguNzMyNTk0LDM2MS4xOTgwMTYgMjk0LjMzMjU5NCwzNjQuNjk3MDE2IEMyODkuOTMyNTk0LDM2OC4wOTgwMTYgMjgzLjMwMjU5NCwzNjkuODk3MDE2IDI3NC40NDI1OTQsMzY5Ljg5NzAxNiBDMjcxLjQ2MjU5NCwzNjkuODk3MDE2IDI2OC43ODI1OTQsMzY5LjY5ODAxNiAyNjYuMzgyNTk0LDM2OS4yOTgwMTYgQzI2My45OTI1OTQsMzY4Ljk5NzAxNiAyNjEuODcyNTk0LDM2OC40OTYwMTYgMjYwLjAzMjU5NCwzNjcuOTk3MDE2IEMyNTguMTgyNTk0LDM2Ny40OTcwMTYgMjU2LjYwMjU5NCwzNjYuODk3MDE2IDI1NS4yNzI1OTQsMzY2LjM5ODAxNiBDMjUzLjk1MjU5NCwzNjUuNzk4MDE2IDI1Mi44MzI1OTQsMzY1LjE5ODAxNiAyNTEuOTMyNTk0LDM2NC42OTcwMTYgTDI1Ni4xOTI1OTQsMzUyLjY5NzAxNiBDMjU4LjIwMjU5NCwzNTMuNzk4MDE2IDI2MC42NzI1OTQsMzU0Ljc5ODAxNiAyNjMuNjIyNTk0LDM1NS41OTgwMTYgQzI2Ni41NjI1OTQsMzU2LjQ5NjAxNiAyNzAuMTcyNTk0LDM1Ni44OTgwMTYgMjc0LjQ0MjU5NCwzNTYuODk4MDE2IiBpZD0iRmlsbC01MDciIGZpbGw9IiMwQTI0MkQiPjwvcGF0aD4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0zMzMuNzIyNTk0LDMxMy4zOTgwMTYgQzMzMi42MjI1OTQsMzEzLjM5ODAxNiAzMzEuNTQyNTk0LDMxMy4zOTgwMTYgMzMwLjQ3MjU5NCwzMTMuNDk3MDE2IEMzMjkuNDAyNTk0LDMxMy40OTcwMTYgMzI4LjQ4MjU5NCwzMTMuNTk4MDE2IDMyNy43MDI1OTQsMzEzLjY5NzAxNiBMMzI3LjcwMjU5NCwzMzMuMDk4MDE2IEwzMzIuNDYyNTk0LDMzMy4wOTgwMTYgQzMzNy43MDI1OTQsMzMzLjA5ODAxNiAzNDEuNjQyNTk0LDMzMi4zOTcwMTYgMzQ0LjMwMjU5NCwzMzAuODk3MDE2IEMzNDYuOTUyNTk0LDMyOS40OTcwMTYgMzQ4LjI4MjU5NCwzMjYuODk4MDE2IDM0OC4yODI1OTQsMzIyLjk5NzAxNiBDMzQ4LjI4MjU5NCwzMjEuMDk4MDE2IDM0Ny45NDI1OTQsMzE5LjU5ODAxNiAzNDcuMjYyNTk0LDMxOC4yOTgwMTYgQzM0Ni41ODI1OTQsMzE3LjA5ODAxNiAzNDUuNjEyNTk0LDMxNi4wOTgwMTYgMzQ0LjM1MjU5NCwzMTUuMzk4MDE2IEMzNDMuMDgyNTk0LDMxNC41OTgwMTYgMzQxLjU1MjU5NCwzMTQuMDk4MDE2IDMzOS43NDI1OTQsMzEzLjc5ODAxNiBDMzM3LjkzMjU5NCwzMTMuNDk3MDE2IDMzNS45MjI1OTQsMzEzLjM5ODAxNiAzMzMuNzIyNTk0LDMxMy4zOTgwMTYgWiBNMzMyLjc1MjU5NCwzMDAuNDk3MDE2IEMzNDIuNzgyNTk0LDMwMC40OTcwMTYgMzUwLjQ3MjU5NCwzMDIuMTk4MDE2IDM1NS44NDI1OTQsMzA1Ljc5ODAxNiBDMzYxLjIxMjU5NCwzMDkuMjk4MDE2IDM2My45MDI1OTQsMzE1LjA5ODAxNiAzNjMuOTAyNTk0LDMyMy4wOTgwMTYgQzM2My45MDI1OTQsMzMxLjE5ODAxNiAzNjEuMTgyNTk0LDMzNi45OTcwMTYgMzU1Ljc1MjU5NCwzNDAuNTk4MDE2IEMzNTAuMzEyNTk0LDM0NC4xOTgwMTYgMzQyLjU1MjU5NCwzNDUuOTk2MDE2IDMzMi40NjI1OTQsMzQ1Ljk5NjAxNiBMMzI3LjcwMjU5NCwzNDUuOTk2MDE2IEwzMjcuNzAyNTk0LDM2OC40OTYwMTYgTDMxMi41NzI1OTQsMzY4LjQ5NjAxNiBMMzEyLjU3MjU5NCwzMDIuMTk4MDE2IEMzMTUuODcyNTk0LDMwMS41OTgwMTYgMzE5LjM2MjU5NCwzMDEuMDk4MDE2IDMyMy4wNTI1OTQsMzAwLjg5NzAxNiBDMzI2LjczMjU5NCwzMDAuNTk4MDE2IDMyOS45NzI1OTQsMzAwLjQ5NzAxNiAzMzIuNzUyNTk0LDMwMC40OTcwMTYgTDMzMi43NTI1OTQsMzAwLjQ5NzAxNiBaIiBpZD0iRmlsbC01MDgiIGZpbGw9IiMwQTI0MkQiPjwvcGF0aD4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik02Ni45MjI1OTM2LDg5LjYyODAxNjMgTDExMS4xNjI1OTQsMTI0LjE5ODAxNiBDMTQzLjQzMjU5NCw4OS4wMTgwMTYzIDE4Ny4yODI1OTQsNjUuMjQ3MDE2MyAyMzUuNjQyNTk0LDU4LjE5ODAxNjMgTDI2OC43OTI1OTQsMTIyLjY5ODAxNiBMMjg1LjkzMjU5NCwwLjc2ODAxNjM0NyBDMjAwLjU5MjU5NCwtNS43MTI5ODM2NSAxMjAuNTEyNTk0LDI5LjI0NzAxNjMgNjYuOTIyNTkzNiw4OS42MjgwMTYzIiBpZD0iRmlsbC01MDkiIGZpbGw9IiMwQTI0MkQiPjwvcGF0aD4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik01OC4wNzI1OTM2LDIzNi43OTgwMTYgQzYwLjQyMjU5MzYsMjIwLjA5ODAxNiA2NC43MDI1OTM2LDIwNC4wOTgwMTYgNzAuNjIyNTkzNiwxODkuMDk4MDE2IEwxNDIuOTgyNTk0LDE5Mi41OTgwMTYgTDQ1LjkyMjU5MzYsMTE2Ljc5ODAxNiBMNDUuOTEyNTkzNiwxMTYuODk4MDE2IEw0NS43NzI1OTM2LDExNi43OTgwMTYgQzIzLjY2MjU5MzYsMTQ5LjM5NzAxNiA4LjQ2MjU5MzYxLDE4Ny4zOTgwMTYgMi42MTI1OTM2MSwyMjguOTk3MDE2IEMtMy4zMDc0MDYzOSwyNzEuMTk4MDE2IDEuMDIyNTkzNjEsMzEyLjQ5NzAxNiAxMy42ODI1OTM2LDM1MC4yOTgwMTYgTDY1LjczMjU5MzYsMzI5LjI5ODAxNiBDNTYuNTcyNTkzNiwzMDAuMjk4MDE2IDUzLjU3MjU5MzYsMjY4Ljg5ODAxNiA1OC4wNzI1OTM2LDIzNi43OTgwMTYiIGlkPSJGaWxsLTUxMCIgZmlsbD0iIzdDMzc4MSI+PC9wYXRoPgogICAgICAgICAgICAgICAgPHBhdGggZD0iTTUyOS40NzI1OTQsMzAyLjk5NzAxNiBDNTM1LjMyMjU5NCwyNjEuMzk4MDE2IDUzMS4xOTI1OTQsMjIwLjY5NzAxNiA1MTguOTAyNTk0LDE4My4yOTgwMTYgTDQ2Ni44MTI1OTQsMjA0LjI5ODAxNiBDNDc1LjYxMjU5NCwyMzIuNzk4MDE2IDQ3OC40NDI1OTQsMjYzLjY5ODAxNiA0NzQuMDEyNTk0LDI5NS4xOTgwMTYgQzQ3MS41OTI1OTQsMzEyLjM5ODAxNiA0NjcuMTQyNTk0LDMyOC44OTgwMTYgNDYwLjk1MjU5NCwzNDQuMjk4MDE2IEwzODguMjMyNTk0LDM0MC42OTcwMTYgTDQ4NS4yOTI1OTQsNDE2LjQ5NjAxNiBMNDg1LjMwMjU5NCw0MTYuNDk2MDE2IEw0ODUuNDIyNTk0LDQxNi41OTgwMTYgQzUwOC4wMTI1OTQsMzgzLjY5ODAxNiA1MjMuNTQyNTk0LDM0NS4xOTcwMTYgNTI5LjQ3MjU5NCwzMDIuOTk3MDE2IiBpZD0iRmlsbC01MTEiIGZpbGw9IiNFNUMxNTgiPjwvcGF0aD4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0yOTYuNDUyNTk0LDQ3My44OTgwMTYgTDI2My4yOTI1OTQsNDA5LjI5ODAxNiBMMjQ2LjE2MjU5NCw1MzEuMjk4MDE2IEMzMzAuOTQyNTk0LDUzNy42OTgwMTYgNDEwLjU0MjU5NCw1MDMuMjk4MDE2IDQ2NC4xMzI1OTQsNDQzLjU5ODAxNiBMNDE5Ljg3MjU5NCw0MDguOTk2MDE2IEMzODcuNzAyNTk0LDQ0My41OTgwMTYgMzQ0LjI4MjU5NCw0NjYuODk4MDE2IDI5Ni40NTI1OTQsNDczLjg5ODAxNiIgaWQ9IkZpbGwtNTEyIiBmaWxsPSIjQ0Y1QzRFIj48L3BhdGg+CiAgICAgICAgICAgICAgICA8cGF0aCBkPSJNMzkxLjg2MjU5NCwxOTcuNDk3MDE2IEw1MDYuMDYyNTk0LDE1MS4yOTgwMTYgTDUwNi4wNTI1OTQsMTUxLjI5ODAxNiBMNTA2LjA2MjU5NCwxNTEuMjk4MDE2IEM0NzEuMTgyNTk0LDc4LjUxODAxNjMgNDAzLjgzMjU5NCwyMi44MzgwMTYzIDMyMC4wMTI1OTQsNS41NTgwMTYzNSBMMzEyLjIwMjU5NCw2MS4xNDgwMTYzIEMzNjAuODQyNTk0LDcyLjA1NzAxNjMgNDAyLjIyMjU5NCw5OS4zOTgwMTYzIDQzMS4yMzI1OTQsMTM2LjM5ODAxNiBMMzkxLjg2MjU5NCwxOTcuNDk3MDE2IiBpZD0iRmlsbC01MTMiIGZpbGw9IiM0MUI3QjIiPjwvcGF0aD4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xNDAuOTQyNTk0LDMzNS41OTgwMTYgTDI2Ljc1MjU5MzYsMzgxLjc5ODAxNiBMMjcuMDUyNTkzNiwzODEuOTk2MDE2IEwyNi42OTI1OTM2LDM4Mi4xOTgwMTYgQzYxLjc3MjU5MzYsNDU0LjI5ODAxNiAxMjguODAyNTk0LDUwOS4yOTgwMTYgMjEyLjA3MjU5NCw1MjYuNDk3MDE2IEwyMTkuODgyNTk0LDQ3MC44OTgwMTYgQzE3MS42NzI1OTQsNDYwLjA5ODAxNiAxMzAuNTkyNTk0LDQzMy4wOTgwMTYgMTAxLjYxMjU5NCwzOTYuNTk4MDE2IEwxNDAuOTQyNTk0LDMzNS41OTgwMTYiIGlkPSJGaWxsLTUxNCIgZmlsbD0iIzY2QUE2RSI+PC9wYXRoPgogICAgICAgICAgICA8L2c+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=">
+<div><h1>MSP costing tool, Nepal <span class="draft">Draft for review</span></h1>
+<p>Estimate the annual cost of the IASC MHPSS Minimum Service Package for a response in Nepal. Calculations follow the IASC MSP Costing Tool (version of 9 March 2023).</p></div>
+</div></header>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding-block:24px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.top>div:last-child{order:-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.fld label{font-size:15px}
+.acts{display:grid;gap:4px;margin-top:8px}
+.acts label{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-radius:6px;font-size:15px;cursor:pointer}
+.acts label:hover{background:var(--soft)}
+.acts input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--teal2)}
+.acts b{flex:none;width:2.6em;color:var(--teal2)}
+.sec{font-size:13px;color:var(--mut);margin:12px 0 2px;font-weight:600}
+.hero{background:var(--navy);color:#fff;border-radius:14px;padding:24px}
+.hero .big{font-size:clamp(34px,6vw,54px);font-weight:700;line-height:1.05;margin:6px 0}
+.hero .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.hero .row div{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px}
+.hero .row b{display:block;font-size:20px}
+.hero .row span{font-size:13px;color:#cfe3e6}
+@media(max-width:520px){.hero .row{grid-template-columns:minmax(0,1fr)}}
+.stackbar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:18px;background:rgba(255,255,255,.1)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:#cfe3e6}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.status{font-size:14px;color:#cfe3e6;margin-top:8px}
+</style>
+<style>
+.whobar{background:var(--soft);font-size:14px}.whobar .wrap{padding-block:6px;display:flex;justify-content:flex-end;gap:8px;align-items:center}
+.lnk{border:0;background:none;color:var(--teal2);text-decoration:underline;padding:0 2px;min-height:0;font-size:14px}
+.gate{max-width:560px;margin:32px auto}
+.gate form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.gate form input{flex:1 1 220px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.gate .or{margin:12px 0 6px;color:var(--mut);font-size:14px}
+</style>
+<div class="whobar" id="whobar" hidden><div class="wrap"><span id="who"></span><button type="button" class="lnk" id="signout">Sign out</button></div></div>
+<section class="wrap" id="gate"><div class="card gate">
+<h2>Private preview</h2>
+<p>This draft is open to invited reviewers while the MSP team reviews it. Sign in to continue.</p>
+<div id="signin"></div>
+<p class="mut sm" id="gmsg" aria-live="polite"></p>
+</div></section>
+<main class="wrap" id="app" hidden>
+<section class="top">
+<div class="card">
+<h2>Programme setup</h2>
+<div id="prog"></div>
+<div class="fld"><label for="fx">Exchange rate (NPR per US dollar)<br><span class="mut sm" id="fxsrc">Loading the Nepal Rastra Bank rate…</span> <button type="button" id="fxnrb" class="lnk" hidden>Use the NRB rate</button></label><input id="fx" type="number" step="0.01" min="1"></div>
+<h3 style="margin-top:18px">MSP activities included</h3>
+<div class="acts" id="acts"></div>
+<p class="mut sm">Section 2 activities (programme design, M&amp;E, staff care and competencies) are not chosen here. The tool adds them as a share of direct costs.</p>
+</div>
+<div>
+<div class="hero" aria-live="polite">
+<div class="sm" style="color:#cfe3e6">Estimated annual cost of the selected MSP activities</div>
+<div class="big" id="tNPR">Loading the calculation model…</div>
+<div id="tUSD" style="font-size:18px"></div>
+<div class="row">
+<div><b id="kPer">–</b><span>per person covered</span></div>
+<div><b id="kDir">–</b><span>direct costs (Sections 1, 3, 4)</span></div>
+<div><b id="kInd">–</b><span>Section 2 and indirect costs</span></div>
+</div>
+<div class="stackbar" id="bar"></div>
+<div class="legend" id="leg"></div>
+<div class="status" id="status"></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>Where the money goes, by activity</h3>
+<div id="actbars"></div>
+</div>
+</div>
+</section>
+
+<style>
+.bars .r{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.bars .t{height:14px;border-radius:4px;background:var(--teal2)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.bars .r{grid-template-columns:minmax(0,1fr) 6.5em}.bars .r>div:nth-child(2){grid-column:1/-1;order:3}}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+th{font-weight:600;color:var(--mut);font-size:13px}
+tfoot td{font-weight:700}
+.blk{padding-block:12px 28px}
+</style>
+<section class="blk">
+<div class="card">
+<h2>Cost by activity and resource type</h2>
+<p class="mut sm">Direct costs before Section 2 and indirect costs. Figures in <span class="curl">NPR</span>.</p>
+<div class="scroll"><table id="tbl"></table></div>
+</div>
+</section>
+
+<section class="blk" style="padding-top:0">
+<div class="card">
+<h2>Cost per output</h2>
+<p class="mut sm">Total cost of each activity, including its share of Section 2 and indirect costs, divided by its main output.</p>
+<table class="stack" id="out"></table>
+</div>
+</section>
+
+<style>
+.bench{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.bench{grid-template-columns:minmax(0,1fr)}}
+.bench .card{border-left:6px solid var(--purple);border-radius:0 14px 14px 0}
+.bench b{font-size:22px;display:block;margin:4px 0}
+</style>
+<section class="blk" style="padding-top:0">
+<h2>Nepal reference points</h2>
+<p class="mut sm" style="max-width:70ch">These figures come from national costing work. Their scope differs from an MSP response: they cost national clinical and prevention packages, not a humanitarian MHPSS response for a defined population. They are shown for context and are not used in the calculation.</p>
+<div class="bench">
+<div class="card"><div class="sm mut">Prevention and Management of Mental Health Conditions in Nepal: The Case for Investment (MoHP, WHO, UNDP, 2025). Costed with the OneHealth tool; stewarded by EDCD.</div>
+<b>NPR 53.1 per capita in 2025</b><div class="sm">Total cost of the costed clinical and population-based packages, 2021 prices. <a href="https://cdn.who.int/media/docs/default-source/nepal-documents/ncds/prevention-and-management-of-mental-health-conditions-in-nepal_the-case-for-investment_2025.pdf">Open the report</a></div></div>
+<div class="card"><div class="sm mut">Basic Health Services in Nepal: Priority Setting and Essential Health Interventions (MoHFS with BCEPS and NHEA, November 2026).</div>
+<b>NPR 2,722 per person treated</b><div class="sm">Average cost of mental health services in the basic health services package, as reported in the press. The report itself has not yet been reviewed for this draft. <a href="https://english.onlinekhabar.com/basic-health-services-cost-billions.html">Press report</a></div></div>
+</div>
+</section>
+
+<style>
+details.g{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.g>summary{padding:14px 16px;cursor:pointer;font-weight:600;list-style-position:inside}
+details.g .in{padding:0 16px 14px}
+.it td{font-size:14px}
+.it input{max-width:140px;min-height:36px;padding:6px 8px;font-size:16px}
+.src{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.s-wb{background:light-dark(#E4F4F3,#1b3d40);color:var(--teal2)}
+.s-msp,.s-mspexp{background:light-dark(#ECEFF1,#26343a);color:var(--mut)}
+.s-edcd{background:light-dark(#FBE7E4,#45231f);color:var(--red)}
+.s-perdiem,.s-msh{background:light-dark(#F1E6F3,#36203a);color:var(--purple)}
+.s-input{background:light-dark(#E8F3E9,#1d3521);color:light-dark(#3d7a45,#8fc897)}
+.note{font-size:13px;color:var(--mut)}
+.fin{font-variant-numeric:tabular-nums}
+.chg{background:light-dark(#FFF3F1,#3a2220)}
+</style>
+<section class="blk" style="padding-top:0">
+<h2>Assumptions you can change</h2>
+<p class="mut sm" style="max-width:75ch">Each row shows the default value, a box for your own value and the value used. Leave a box empty to keep the default. The label beside each row says where the default comes from.</p>
+<div id="srclegend" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px"></div>
+<div id="assump"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button id="reset">Reset all values to defaults</button><button id="copy" class="pri">Copy results summary</button><span id="copied" class="mut sm" style="align-self:center"></span></div>
+</section>
+
+<style>
+.src-list li{margin-bottom:6px}
+footer{background:var(--navy);color:#cfe3e6;margin-top:24px}
+footer .wrap{padding-block:22px;font-size:14px}
+footer a{color:#fff}
+</style>
+<section class="blk" style="padding-top:0">
+<div class="card">
+<h2>How the estimate is built</h2>
+<p style="max-width:75ch">The tool multiplies the quantity of each resource needed for an activity by its unit cost. It adds the direct costs of Sections 1, 3 and 4, then adds Section 2 (programme design, M&amp;E, staff care and competencies) as a share of those costs, then adds support and indirect costs as a share of the subtotal. The main cost driver is the population covered; the number of communities comes next.</p>
+<p style="max-width:75ch">The figures are rough planning estimates of the cost of an MHPSS response. They are not the budget of any one organisation and do not measure cost-effectiveness. Most unit costs are still the MSP global defaults in US dollars; Nepal unit costs from national costing work will replace them in the next version.</p>
+<h3>Sources</h3>
+<ul class="src-list sm">
+<li>IASC MHPSS Minimum Service Package Costing Tool and User Guide, version 1.0 (2023). <a href="https://www.mhpssmsp.org/">mhpssmsp.org</a></li>
+<li>World Bank, World Development Indicators, 2019 values for Nepal, as built into the MSP tool. <a href="https://databank.worldbank.org/source/world-development-indicators">databank.worldbank.org</a></li>
+<li>US Department of State per diem rates for Nepal posts, as built into the MSP tool. <a href="https://aoprals.state.gov/web920/per_diem.asp">aoprals.state.gov</a></li>
+<li>Management Sciences for Health, International Medical Products Price Guide 2015, inflated to 2021, as built into the MSP tool.</li>
+<li>Nepal Rastra Bank, foreign exchange rates, buying rate for the US dollar, read daily from the official NRB API (forex v1) and kept by date. <a href="https://www.nrb.org.np/forex/">nrb.org.np/forex</a></li>
+<li>MoHP, WHO and UNDP. Prevention and Management of Mental Health Conditions in Nepal: The Case for Investment, 2025.</li>
+</ul>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Private preview for review, 12 December 2026. Not for circulation. Calculations reproduce the IASC MSP Costing Tool formulas; Nepal unit costs are pending.</div></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* Private preview: Firebase sign-in on project msp-nepal (email link or Google). The calculation model and
+   the Nepal assumptions are read from Firestore (costing_private), which the rules open only to invited reviewers. */
+(function(){
+"use strict";
+if(window.COSTING_LOCAL)return;
+firebase.initializeApp({apiKey:"AIzaSyBKS555zMiBEyQ2UALIwTEhGpEXZFN45nw",authDomain:"msp-nepal.firebaseapp.com",projectId:"msp-nepal"});
+var auth=firebase.auth(),db=firebase.firestore(),K="mspcost-email";
+var $=function(i){return document.getElementById(i);};
+function get(){try{return localStorage.getItem(K)||"";}catch(e){return "";}}
+function put(v){try{if(v)localStorage.setItem(K,v);else localStorage.removeItem(K);}catch(e){}}
+var pending=auth.isSignInWithEmailLink(location.href);
+function clean(){try{history.replaceState(null,"",location.origin+location.pathname);}catch(e){}}
+function b64gz(b64){var bin=Uint8Array.from(atob(b64),function(c){return c.charCodeAt(0);});
+  return new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}
+function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(h){return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");});}
+function data(){return Promise.all([db.doc("costing_private/model").get(),db.doc("costing_private/spec").get()]).then(function(r){
+  var m=r[0].data(),s=r[1].data();if(!m||!s)throw new Error("The model is not available yet.");
+  return b64gz(m.gz).then(function(mt){return Promise.all([sha(mt),sha(s.json)]).then(function(h){
+    if(h[0]!==m.sha256||h[1]!==s.sha256)throw new Error("The model did not arrive complete. Reload the page.");
+    return [JSON.parse(mt),JSON.parse(s.json)];});});});}
+function panel(){var el=$("signin");
+  el.innerHTML='<button class="pri" id="siG" type="button">Sign in with Google</button><p class="or">or receive a sign-in link by email</p><form id="siF"><input id="siE" type="email" autocomplete="email" required placeholder="Your email" aria-label="Your email"><button id="siB" type="submit"></button></form>';
+  var f=$("siF"),e=$("siE"),b=$("siB"),m=$("gmsg");
+  $("siG").onclick=function(){m.textContent="";auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(x){if(x&&x.code!=="auth/popup-closed-by-user")m.textContent="Google sign-in did not finish. Try again, or use the email link.";});};
+  e.value=get();b.textContent=pending?"Finish signing in":"Send sign-in link";
+  function finish(v){m.textContent="Signing in…";auth.signInWithEmailLink(v,location.href).then(function(){put("");clean();pending=false;})
+    .catch(function(){m.textContent="This sign-in link has expired or was already used. Ask for a new link.";clean();pending=false;b.textContent="Send sign-in link";});}
+  if(pending&&get())finish(get());else if(pending)m.textContent="Type the email the link was sent to.";
+  f.addEventListener("submit",function(ev){ev.preventDefault();var v=e.value.trim().toLowerCase();if(!v)return;
+    if(pending){finish(v);return;}
+    b.disabled=true;m.textContent="Sending…";
+    auth.sendSignInLinkToEmail(v,{url:location.origin+location.pathname,handleCodeInApp:true})
+      .then(function(){put(v);m.textContent="A sign-in link was sent to "+v+". Open it on this device. Check the spam folder if it has not arrived in two minutes.";})
+      .catch(function(){m.textContent="The link could not be sent. Check the email address and try again.";})
+      .then(function(){b.disabled=false;});});}
+$("signout").onclick=function(){auth.signOut().then(function(){location.reload();});};
+auth.onAuthStateChanged(function(u){
+  $("whobar").hidden=!u;$("who").textContent=u?"Signed in as "+u.email:"";
+  if(!u){$("gate").hidden=false;$("app").hidden=true;panel();return;}
+  $("signin").innerHTML="";$("gmsg").textContent="Checking access…";
+  db.doc("costing_private/spec").get().then(function(){
+    $("gate").hidden=true;$("app").hidden=false;window.costingData=data;window.costingStart&&window.costingStart();
+  },function(e){
+    $("gmsg").textContent=(e&&e.code==="permission-denied")?"This preview is open to invited reviewers only, and "+u.email+" is not on the list yet.":"The preview could not open: "+(e&&e.message||e);
+  });
+});
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/hyperformula@2.7.1/dist/hyperformula.full.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SRCSHORT={wb:'World Bank 2019',msp:'MSP default',mspexp:'MSP estimate',edcd:'Awaiting Nepal data',perdiem:'US State Dept',msh:'MSH 2015',input:'Your input'};
+const RES=['Personnel','Equipment','Maintenance','Office and supplies','Meetings and training','Travel','Media','Medications','Lump sums'];
+const RCOL=['#1E857F','#41B7B2','#9BD5D2','#66AA6E','#7C3781','#CF5C4E','#E59A8F','#C59BCB','#C9D6DA'];
+const SHORT=['1.1 Coordination','1.2 Needs assessment','3.1 Orient humanitarian actors','3.2 Orient frontline workers','3.3 Key messages','3.4 Community activities','3.5 Early childhood development','3.6 Group activities for children','3.7 Support for caregivers','3.8 Support for education personnel','3.9 Safe spaces for women and girls','3.10 Mental health in general health care','3.11 Care for survivors of sexual violence','3.12 Psychological interventions','3.13 Case management','3.14 Mental hospitals and institutions','4.1 Infectious disease outbreaks','4.2 People deprived of liberty'];
+const KEY='msp-nepal-costing-v1';
+let hf,spec,saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){saved={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+const A=(s,a)=>{const id=hf.getSheetId(s);return hf.simpleCellAddressFromString(a,id)};
+const V=(s,a)=>{const x=hf.getCellValue(A(s,a));return (x&&typeof x==='object')?null:x};
+const num=x=>typeof x==='number'&&isFinite(x)?x:0;
+const FXREF={date:'2026-12-11',buy:148.13};
+let NRB=null;
+const fx=()=>{const v=parseFloat($('fx').value);return v>0?v:(NRB?NRB.buy:FXREF.buy)};
+const dlong=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+function fxShow(){const own=saved.fx!==undefined&&saved.fx!=='';
+ if(!own)$('fx').value=NRB?NRB.buy:FXREF.buy;
+ $('fxsrc').textContent=own?('Your value'+(NRB?'. NRB buying rate on '+dlong(NRB.date)+': '+NRB.buy:'')):
+  NRB?('NRB buying rate, '+dlong(NRB.date)):('NRB buying rate, '+dlong(FXREF.date)+' (the daily rate could not be loaded)');
+ $('fxnrb').hidden=!(own&&NRB);}
+function fxLoad(){const U=['https://raw.githubusercontent.com/msp-nepal/msp-nepal.github.io/main/fx/nrb/latest.json?t='+Date.now(),'/fx/nrb/latest.json'];
+ const tryU=i=>i>=U.length?Promise.reject():fetch(U[i],{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!(j&&j.usd&&j.usd.buy>0))throw 0;return j}).catch(()=>tryU(i+1));
+ tryU(0).then(j=>{NRB={date:j.date,buy:j.usd.buy,sell:j.usd.sell}},()=>{}).then(()=>{fxShow();if(hf)render()});}
+const fmtN=(x,d=0)=>num(x).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0});
+const npr=x=>'NPR '+fmtN(num(x)*fx());
+const nprM=x=>{const v=num(x)*fx();return v>=1e7?'NPR '+(v/1e6).toLocaleString('en-US',{maximumFractionDigits:1})+' million':'NPR '+fmtN(v)};
+const usd=x=>'USD '+fmtN(x);
+function fv(fmt,x){if(x===null||x===undefined||x==='')return '–';if(typeof x!=='number')return esc(x);
+ if(fmt==='pct')return (x*100).toLocaleString('en-US',{maximumFractionDigits:2})+'%';
+ if(fmt==='pct4')return (x*100).toLocaleString('en-US',{maximumFractionDigits:3})+'%';
+ if(fmt==='usd')return 'USD '+fmtN(x,2);
+ return fmtN(x,2)}
+function setCell(s,a,val){hf.setCellContents(A(s,a),[[val]]);}
+
+let started=false;
+function load(){if(started)return;started=true;
+ const st=$('status');st.textContent='Loading the calculation model…';
+ window.costingData().then(([m,s])=>{
+  spec=s;st.textContent='Building the formula model…';
+  setTimeout(()=>{
+   hf=HyperFormula.buildFromSheets(m.sheets,{licenseKey:'gpl-v3',smartRounding:false},[{name:'FALSE',expression:'=FALSE()'},{name:'TRUE',expression:'=TRUE()'}]);
+   hf.batch(()=>{for(const k in saved){const [sh,a]=k.split('!');setCell(sh,a,saved[k]);}});
+   if(saved.fx)$('fx').value=saved.fx;fxShow();
+   buildInputs();render();st.textContent='';
+  },30);
+ }).catch(e=>{started=false;$('tNPR').textContent='The model could not load.';st.textContent=String(e&&e.message||e)});
+}
+
+function edit(s,a,raw,isText){const k=s+'!'+a;let val=null;
+ if(raw!==''&&raw!==null){val=isText?raw:parseFloat(raw);if(!isText&&!isFinite(val))val=null}
+ if(val===null)delete saved[k];else saved[k]=val;save();setCell(s,a,val);render();}
+
+function buildInputs(){
+ $('prog').innerHTML=spec.programme.map(r=>`<div class="fld"><label for="p-${r.e}">${esc(r.l)}</label><input id="p-${r.e}" type="number" min="0" step="1" data-s="${esc(r.s)}" data-a="${r.e}" value="${num(V(r.s,r.e))}"></div>`).join('');
+ $('prog').addEventListener('change',e=>{const t=e.target;if(t.dataset.a){edit(t.dataset.s,t.dataset.a,t.value)}});
+ let html='',last='';
+ for(const a of spec.acts){const sec=a.code[0];if(sec!==last){html+=`<div class="sec">${sec==='1'?'Section 1. Coordination and assessment':sec==='3'?'Section 3. MHPSS programme activities':'Section 4. Additional considerations'}</div>`;last=sec}
+  const on=V('Activities List',a.cell)!=='No';
+  html+=`<label><input type="checkbox" data-a="${a.cell}" ${on?'checked':''}><b>${a.code}</b><span>${esc(a.t)}</span></label>`}
+ $('acts').innerHTML=html;
+ $('acts').addEventListener('change',e=>{const t=e.target;if(t.dataset.a)edit('Activities List',t.dataset.a,t.checked?'Yes':'No',true)});
+ $('fx').addEventListener('change',()=>{const v=parseFloat($('fx').value);if(v>0)saved.fx=v;else delete saved.fx;save();fxShow();render()});
+ $('fxnrb').addEventListener('click',()=>{delete saved.fx;save();fxShow();render()});
+ $('srclegend').innerHTML=Object.keys(SRCSHORT).map(k=>`<span class="src s-${k}" title="${esc(spec.src[k])}">${SRCSHORT[k]}</span><span class="sm mut" style="margin-right:12px">${esc(spec.src[k])}</span>`).join('');
+ const grp=(id,t,rows,note,open)=>`<details class="g" ${open?'open':''} data-g="${id}"><summary>${esc(t)}</summary><div class="in">${note?`<p class="note">${esc(note)}</p>`:''}<table class="it stack"><thead><tr><th class="l">Item</th><th>Default</th><th>Your value</th><th>Used</th><th class="l">Source</th></tr></thead><tbody data-rows="${id}"></tbody></table></div></details>`;
+ let out='<h3>Context and rates</h3>';
+ GR={};
+ for(const g of spec.groups){GR[g.id]=g.rows;out+=grp(g.id,g.t,g.rows,g.note)}
+ out+='<h3 style="margin-top:18px">Unit costs (US dollars)</h3>';
+ for(const g of spec.unitcosts){GR[g.id]=g.rows;out+=grp(g.id,g.t,g.rows,null,g.id==='uc8')}
+ out+='<h3 style="margin-top:18px">Quantities by activity</h3><p class="note">Quantities apply only when the activity is selected above.</p>';
+ spec.qty.forEach((g,i)=>{const id='q'+i;GR[id]=g.rows;out+=grp(id,g.t,g.rows,null)});
+ $('assump').innerHTML=out;
+ $('assump').addEventListener('toggle',e=>{if(e.target.open)fillGroup(e.target.dataset.g)},true);
+ document.querySelectorAll('#assump details[open]').forEach(d=>fillGroup(d.dataset.g));
+ $('assump').addEventListener('change',e=>{const t=e.target;if(t.dataset.a){edit(t.dataset.s,t.dataset.a,t.value)}});
+ $('reset').addEventListener('click',()=>{if(!$('reset').dataset.c){$('reset').dataset.c=1;$('reset').textContent='Click again to confirm reset';setTimeout(()=>{delete $('reset').dataset.c;$('reset').textContent='Reset all values to defaults'},4000);return}
+  hf.batch(()=>{for(const k in saved){if(k==='fx')continue;const [sh,a]=k.split('!');setCell(sh,a,null)}});
+  saved={};save();location.reload()});
+ $('copy').addEventListener('click',()=>{navigator.clipboard.writeText(summary()).then(()=>$('copied').textContent='Copied.',()=>$('copied').textContent='Copy was blocked by the browser.')});
+}
+let GR={};
+function fillGroup(id){const tb=document.querySelector(`[data-rows="${id}"]`);if(!tb)return;let sub='';
+ tb.innerHTML=GR[id].map(r=>{let h='';if(r.sub&&r.sub!==sub){sub=r.sub;h=`<tr><td class="l" colspan="5" style="font-weight:600;padding-top:14px">${esc(sub)}</td></tr>`}
+  const d=r.d?V(r.s,r.d):null,f=r.f?V(r.s,r.f):(r.e?V(r.s,r.e):null),e=r.e?V(r.s,r.e):null;
+  const changed=(r.e&&saved[r.s+'!'+r.e]!==undefined);
+  return h+`<tr class="${changed?'chg':''}"><td class="l">${esc(r.l)}${r.note&&!/^Note \d+$/.test(r.note)?`<div class="note">${esc(r.note)}</div>`:''}</td><td class="fin">${r.d?fv(r.fmt,d):''}</td><td>${r.e?`<input type="number" step="any" aria-label="Your value for ${esc(r.l)}" data-s="${esc(r.s)}" data-a="${r.e}" value="${changed?esc(e):''}" placeholder="${r.fmt==='pct'||r.fmt==='pct4'?'e.g. 0.15 = 15%':''}">`:''}</td><td class="fin">${r.f||r.d?fv(r.fmt,r.f?f:(changed?e:d)):''}</td><td class="l"><span class="src s-${r.src}" title="${esc(spec.src[r.src])}">${SRCSHORT[r.src]}</span></td></tr>`}).join('');}
+
+function render(){
+ const S='Cost Summary-usd';
+ const tot=V(S,'C38'),dir=V(S,'C34'),s2=V(S,'C35'),ind=V(S,'C37'),pop=num(V('General info-entry','E17'));
+ $('tNPR').textContent=nprM(tot);$('tUSD').textContent=usd(tot)+' at NPR '+fx().toLocaleString('en-US')+' per US dollar';
+ $('kPer').textContent=pop?'NPR '+fmtN(num(tot)/pop*fx()):'–';$('kDir').textContent=nprM(dir);$('kInd').textContent=nprM(num(s2)+num(ind));
+ document.querySelectorAll('.curl').forEach(x=>x.textContent='NPR');
+ const rows=[];for(let r=12;r<=29;r++)rows.push({n:SHORT[r-12],d:V(S,'B'+r),c:'CDEFGHIJK'.split('').map(k=>num(V(S,k+r))),t:num(V(S,'L'+r))});
+ const rt='CDEFGHIJK'.split('').map(k=>num(V(S,k+30)));const T=num(V(S,'L30'))||1;
+ $('bar').innerHTML=rt.map((v,i)=>v>0?`<div style="width:${v/T*100}%;background:${RCOL[i]}" title="${RES[i]}: ${(v/T*100).toFixed(1)}%"></div>`:'').join('');
+ $('leg').innerHTML=rt.map((v,i)=>v>0?`<span><i style="background:${RCOL[i]}"></i>${RES[i]} ${(v/T*100).toFixed(0)}%</span>`:'').join('');
+ const mx=Math.max(...rows.map(r=>r.t),1);
+ $('actbars').innerHTML='<div class="bars">'+rows.filter(r=>r.t>0).sort((a,b)=>b.t-a.t).map(r=>`<div class="r"><div title="${esc(r.d)}">${esc(r.n)}</div><div><div class="t" style="width:${r.t/mx*100}%"></div></div><div class="v">${nprM(r.t).replace('NPR ','')}</div></div>`).join('')+'</div><p class="note">Direct costs in NPR. Activities with no cost are not shown.</p>';
+ $('tbl').innerHTML=`<thead><tr><th class="l">Activity</th>${RES.map(x=>`<th>${x}</th>`).join('')}<th>Total</th></tr></thead><tbody>`+
+  rows.map(r=>`<tr><td class="l" title="${esc(r.d)}">${esc(r.n)}</td>${r.c.map(v=>`<td>${v?fmtN(v*fx()):'–'}</td>`).join('')}<td><b>${fmtN(r.t*fx())}</b></td></tr>`).join('')+
+  `</tbody><tfoot><tr><td class="l">Total direct costs</td>${rt.map(v=>`<td>${fmtN(v*fx())}</td>`).join('')}<td>${fmtN(T*fx())}</td></tr></tfoot>`;
+ let o='<thead><tr><th class="l">Activity</th><th>Total cost (NPR)</th><th class="l">Output</th><th>Number of outputs</th><th>Cost per output (NPR)</th></tr></thead><tbody>';
+ for(let r=42;r<=59;r++){const t=num(V(S,'F'+r));if(!t)continue;o+=`<tr><td class="l">${esc(SHORT[r-42])}</td><td>${fmtN(t*fx())}</td><td class="l">${esc(V(S,'I'+r))}</td><td>${fmtN(V(S,'J'+r))}</td><td>${fmtN(num(V(S,'K'+r))*fx())}</td></tr>`}
+ $('out').innerHTML=o+'</tbody>';
+ document.querySelectorAll('#assump details[open]').forEach(d=>fillGroup(d.dataset.g));
+}
+function summary(){const S='Cost Summary-usd';const L=[];
+ L.push('MSP costing tool, Nepal (draft) – estimate');
+ L.push('Population covered: '+fmtN(V('General info-entry','E17'))+'; communities: '+fmtN(V('General info-entry','E18'))+'; organisations: '+fmtN(V('General info-entry','E19')));
+ L.push('Exchange rate: NPR '+fx()+' per USD ('+(saved.fx?'own value':NRB?'NRB buying rate, '+dlong(NRB.date):'NRB buying rate, '+dlong(FXREF.date))+')');
+ [['Direct costs (Sections 1, 3, 4)','C34'],['Section 2','C35'],['Subtotal direct','C36'],['Support and indirect','C37'],['Total','C38']].forEach(([l,a])=>L.push(l+': '+npr(V(S,a))+' ('+usd(V(S,a))+')'));
+ for(let r=12;r<=29;r++){const t=num(V(S,'L'+r));if(t)L.push('  '+SHORT[r-12]+': '+npr(t))}
+ return L.join('\n')}
+window.costingStart=load;fxShow();fxLoad();if(window.costingData)load();
+}
+</script>
+</body>
+</html>
