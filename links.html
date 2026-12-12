@@ -6,32 +6,28 @@
 <meta name="robots" content="noindex">
 <title>Links &amp; QR codes · MSP Nepal</title>
 <!-- Every participant link with its QR code (12 Dec 2026). One list below (LINKS); QR codes are drawn in the browser. -->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="https://msp-nepal.github.io/shell/shell.css">
 <style>
 .qr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start}
-.qr .code{width:120px;height:120px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
+.qr .code{width:120px;height:120px;background:#fff;border:1px solid var(--msp-line);border-radius:10px;padding:6px}
 .qr .code svg{width:100%;height:100%;display:block}
-.qr h3{font-family:var(--display);font-weight:600;font-size:18px;margin:0;color:var(--deep)}
-.qr .who{font-size:14px;color:var(--muted);margin:2px 0 6px}
-.qr .url{font-size:13px;word-break:break-all;color:var(--navy)}
+.qr h3{font-size:16.5px;font-weight:800;margin:0;color:var(--msp-navy)}
+.qr .who{font-size:14px;color:var(--msp-mute);margin:2px 0 6px}
+.qr .url{font-size:13px;word-break:break-all;color:var(--msp-teal-d)}
 .qr .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.qr button,.qr a.open{font:inherit;font-size:13.5px;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:99px;padding:4px 12px;cursor:pointer;text-decoration:none}
-.qr button:hover,.qr a.open:hover{border-color:var(--blue)}
-.tools{display:flex;gap:10px;align-items:center;margin:0 0 6px}
-.tools button{font:inherit;font-weight:700;border:0;background:var(--blue);color:#fff;border-radius:10px;padding:8px 16px;cursor:pointer}
+.qr .acts .msp-btn{min-height:32px;padding:3px 12px;font-size:13.5px}
+.tools{margin:0 0 6px}
 @media (max-width:420px){.qr{grid-template-columns:96px minmax(0,1fr)}.qr .code{width:96px;height:96px}}
-@media print{body{background:#fff}.tools,.qr .acts{display:none}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}main{padding:0}}
+@media print{.tools,.qr .acts{display:none}.msp-card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}.msp-main{padding:0}}
 </style>
-<script src="https://msp-nepal.github.io/shell/menu.js" defer></script>
 </head>
-<body>
-<main>
-  <div class="kick">MSP Nepal</div>
-  <h1>Links &amp; QR codes</h1>
-  <p class="lead">Every link participants need, with its QR code. Show a code on screen or print this page.</p>
-  <div class="tools"><button type="button" onclick="window.print()">Print this page</button></div>
+<body class="msp">
+<script src="https://msp-nepal.github.io/shell/menu.js"></script>
+<main class="msp-main">
+  <span class="msp-eyebrow">MSP Nepal</span>
+  <h1 class="msp-h1">Links &amp; QR codes</h1>
+  <p class="msp-lead">Every link participants need, with its QR code. Show a code on screen or print this page.</p>
+  <div class="tools"><button type="button" class="msp-btn" onclick="window.print()">Print this page</button></div>
   <div id="groups"></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -55,8 +51,8 @@ var LINKS=[
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function qr(url){try{var q=qrcode(0,"M");q.addData(url);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true});}catch(e){return "";}}
 document.getElementById("groups").innerHTML=LINKS.map(function(g){
-  return '<section class="sec" id="'+g[0]+'"><h2>'+esc(g[1])+'</h2>'+(g[2]?'<p class="note">'+esc(g[2])+'</p>':'')+'</section><div class="grid">'+g[3].map(function(l){var u=O+l[2];
-    return '<div class="card"><div class="qr"><div class="code">'+qr(u)+'</div><div><h3>'+esc(l[0])+'</h3><div class="who">'+esc(l[1])+'</div><div class="url">'+esc(u.replace("https://",""))+'</div><div class="acts"><a class="open" href="'+esc(u)+'">Open</a><button type="button" data-u="'+esc(u)+'">Copy link</button></div></div></div></div>';}).join("")+'</div>';}).join("");
+  return '<section class="msp-sec" id="'+g[0]+'"><h2 class="msp-h2">'+esc(g[1])+'</h2>'+(g[2]?'<p class="msp-note" style="margin:0">'+esc(g[2])+'</p>':'')+'</section><div class="msp-grid">'+g[3].map(function(l){var u=O+l[2];
+    return '<div class="msp-card"><div class="qr"><div class="code">'+qr(u)+'</div><div><h3>'+esc(l[0])+'</h3><div class="who">'+esc(l[1])+'</div><div class="url">'+esc(u.replace("https://",""))+'</div><div class="acts"><a class="msp-btn" href="'+esc(u)+'">Open</a><button type="button" class="msp-btn" data-u="'+esc(u)+'">Copy link</button></div></div></div></div>';}).join("")+'</div>';}).join("");
 Array.prototype.forEach.call(document.querySelectorAll("button[data-u]"),function(b){b.onclick=function(){var u=b.getAttribute("data-u");(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy link";},1500);}).catch(function(){prompt("Copy this link",u);});};});
 if(location.hash){var t=document.querySelector(location.hash);if(t)t.scrollIntoView();}
 </script>

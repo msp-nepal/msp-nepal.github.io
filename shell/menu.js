@@ -1,8 +1,6 @@
 /* MSP Nepal · one menu for every page (owner decision, 12 Dec 2026).
-   Every page of msp-nepal.github.io loads this file with one line:
-     <script src="https://msp-nepal.github.io/shell/menu.js" defer></script>
-   To add a page or a new training, add ONE line to MENU below; no page needs to change.
-   Wide screens: menu on the left. Phones and tablets: one scrollable row at the top. */
+   Loaded as the FIRST line of <body> (not deferred), so the menu is there before the page paints: no jump.
+   To add a page or a training, add ONE line to MENU. ext: opens in a new tab (tools with their own layout). */
 (function () {
   "use strict";
   var MENU = [
@@ -11,55 +9,49 @@
       { t: "Links & QR codes", href: "/links.html" }
     ]},
     { title: "Treasure hunt", items: [
-      { t: "Play", href: "/treasure-hunt/" },
-      { t: "Live scores", href: "/treasure-hunt/scoreboard.html" }
+      { t: "Live scores", href: "/treasure-hunt/scoreboard.html" },
+      { t: "Play (participants)", href: "/treasure-hunt/", ext: true }
     ]},
     { title: "ToT 1 · 9–11 Dec 2026", items: [
-      { t: "Session guide", href: "/tot/tot1/fg-927dca010a/" },
+      { t: "Registration desk", href: "/tot/tot1/desk/", tag: "sign-in" },
+      { t: "Treasure hunt results", href: "/treasure-hunt/tot1/scoreboard.html" },
       { t: "Participant forms", href: "/links.html#tot1" },
-      { t: "Registration desk", href: "/tot/tot1/desk/", lock: true },
-      { t: "Treasure hunt results", href: "/treasure-hunt/tot1/scoreboard.html" }
+      { t: "Session guide", href: "/tot/tot1/fg-927dca010a/", ext: true }
     ]},
     { title: "Translation", items: [
-      { t: "Nepali review space", href: "/nepali-review/" }
+      { t: "Nepali review space", href: "/nepali-review/", ext: true }
     ]}
   ];
   window.MSP_MENU = MENU;
-  var ORIGIN = "https://msp-nepal.github.io";
-  function norm(p) { return (p || "/").replace(/index\.html$/, "").replace(/#.*$/, ""); }
-  function current() { return norm(location.pathname); }
-  function isHere(href) { return norm(href.split("#")[0].split("?")[0]) === current(); }
-  function css() {
-    if (document.getElementById("msp-shell-css")) return;
-    var l = document.createElement("link"); l.id = "msp-shell-css"; l.rel = "stylesheet";
-    l.href = ORIGIN + "/shell/shell.css"; document.head.appendChild(l);
-  }
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+  var O = "https://msp-nepal.github.io";
+  function norm(p) { return (p || "/").replace(/index\.html$/, ""); }
+  function here(href) { return !/#/.test(href) && norm(href.split("?")[0]) === norm(location.pathname); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
   function build() {
-    if (document.getElementById("msp-shell")) return;
-    css();
+    if (!document.body || document.getElementById("msp-shell")) return;
+    document.body.classList.add("msp");
     var nav = el("nav", "msp-shell"); nav.id = "msp-shell"; nav.setAttribute("aria-label", "MSP Nepal");
-    var brand = el("a", "msp-brand"); brand.href = ORIGIN + "/";
-    brand.innerHTML = '<span class="msp-dot"></span><span><b>MSP Nepal</b><small>Working space</small></span>';
-    nav.appendChild(brand);
-    var list = el("div", "msp-groups");
+    var b = el("a", "msp-brand"); b.href = O + "/";
+    b.innerHTML = '<span class="msp-ring" aria-hidden="true"></span><span><b>MSP Nepal</b><small>Working space</small></span>';
+    nav.appendChild(b);
+    var gs = el("div", "msp-groups");
     MENU.forEach(function (g) {
       var box = el("div", "msp-group"); box.appendChild(el("div", "msp-gt", g.title));
       g.items.forEach(function (it) {
-        var a = el("a", "msp-item" + (isHere(it.href) ? " on" : ""), it.t);
-        a.href = ORIGIN + it.href; if (isHere(it.href)) a.setAttribute("aria-current", "page");
-        if (it.lock) { var s = el("span", "msp-lock", "sign-in"); a.appendChild(s); }
+        var on = here(it.href), a = el("a", "msp-item" + (on ? " on" : ""), it.t);
+        a.href = O + it.href;
+        if (on) a.setAttribute("aria-current", "page");
+        if (it.ext) { a.target = "_blank"; a.rel = "noopener"; a.appendChild(el("span", "msp-ext", "↗")); a.title = it.t + " (opens in a new tab)"; }
+        if (it.tag) a.appendChild(el("span", "msp-tag", it.tag));
         box.appendChild(a);
       });
-      list.appendChild(box);
+      gs.appendChild(box);
     });
-    nav.appendChild(list);
-    nav.appendChild(el("div", "msp-foot", "Roll-out of the IASC MHPSS Minimum Service Package in Nepal. Not an official IASC site."));
+    nav.appendChild(gs);
+    nav.appendChild(el("div", "msp-foot", "Roll-out of the IASC MHPSS Minimum Service Package in Nepal. Working space, not an official IASC site."));
     document.body.insertBefore(nav, document.body.firstChild);
-    document.body.classList.add("msp-has-shell");
-    var on = nav.querySelector(".msp-item.on");
-    /* phones: bring the current item into view in the top row */
-    if (on && window.innerWidth < 1024) { setTimeout(function () { nav.scrollLeft = Math.max(0, on.offsetLeft - 60); }, 50); }
+    var cur = nav.querySelector(".msp-item.on");
+    if (cur && window.innerWidth < 1024) { var f = function () { nav.scrollLeft = Math.max(0, cur.offsetLeft - 60); }; f(); setTimeout(f, 60); }
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  if (document.body) build(); else document.addEventListener("DOMContentLoaded", build);
 })();

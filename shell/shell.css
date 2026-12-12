@@ -1,32 +1,52 @@
-/* MSP Nepal shell: left menu on wide screens, one scrollable row on phones. MSP palette, no gold. */
-.msp-shell{--d:#00313C;--b:#1671B9;--t:#32BFC2;--m:#9fdcf3;font-family:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;background:var(--d);color:#fff;z-index:50;box-sizing:border-box}
-.msp-shell *{box-sizing:border-box}
-.msp-brand{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;padding:16px 18px}
-.msp-brand b{display:block;font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:17px;line-height:1.1}
-.msp-brand small{display:block;color:var(--m);font-size:12.5px}
-.msp-dot{width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,#1671B9 0 50%,#32BFC2 50% 100%);flex:none}
-.msp-gt{font-family:"Oswald","Arial Narrow",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--m);padding:12px 18px 4px}
-.msp-item{display:flex;align-items:center;gap:8px;color:#e6f2f5;text-decoration:none;font-size:15.5px;padding:8px 18px;border-left:3px solid transparent}
+/* MSP Nepal design system (12 Dec 2026, owner decision): one look for every page of msp-nepal.github.io.
+   Colours = the MSP logo (mhpssmsp.org; Brand Assets/MSP Nepal Circular Logo/Source/original-logo.svg) without the yellow:
+   navy #0A242D, teal #41B7B2, red #CF5C4E, green #66AA6E, purple #7C3781. One font stack (Aptos / system), no web fonts,
+   so pages open without a jump. Each page: <link rel="stylesheet" href="https://msp-nepal.github.io/shell/shell.css"> in <head>,
+   <body class="msp">, then <script src="https://msp-nepal.github.io/shell/menu.js"></script> as the first line of <body>. */
+:root{--msp-navy:#0A242D;--msp-teal:#41B7B2;--msp-teal-d:#1E857F;--msp-red:#CF5C4E;--msp-green:#66AA6E;--msp-purple:#7C3781;
+--msp-ink:#22303C;--msp-mute:#5B6B75;--msp-line:#D9E3E6;--msp-bg:#F3F7F8;--msp-soft:#EEF5F8;
+--msp-font:"Aptos","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--msp-side:248px}
+html{background:var(--msp-bg)}
+body.msp{margin:0;font-family:var(--msp-font);font-size:16px;line-height:1.5;background:var(--msp-bg);color:var(--msp-ink)}
+body.msp *{box-sizing:border-box}
+@media (min-width:1024px){body.msp{padding-left:var(--msp-side)}}
+/* page frame */
+.msp-main{max-width:1200px;margin:0 auto;padding:26px clamp(16px,3vw,40px) 56px}
+.msp-eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--msp-navy);border-radius:999px;padding:3px 12px;margin:0 0 10px}
+.msp-h1{font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 6px;color:var(--msp-navy);font-weight:800}
+.msp-lead{margin:0 0 20px;color:#33464a;max-width:70ch}
+.msp-h2{font-size:19px;font-weight:800;color:var(--msp-navy);margin:0 0 4px}
+.msp-note{font-size:13.5px;color:var(--msp-mute)}
+.msp-card{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(10,36,45,.05),0 6px 18px rgba(10,36,45,.06);padding:18px 20px;min-width:0}
+.msp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.msp-sec{margin:28px 0 12px}
+.msp-btn{font:inherit;font-weight:700;font-size:14.5px;border:1.5px solid var(--msp-teal-d);background:#fff;color:var(--msp-teal-d);border-radius:999px;padding:7px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:38px}
+.msp-btn:hover,.msp-btn.on{background:var(--msp-teal-d);color:#fff}
+.msp-pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:99px;padding:1px 8px;background:var(--msp-soft);color:var(--msp-navy)}
+/* menu */
+.msp-shell{background:var(--msp-navy);color:#fff;z-index:50;font-family:var(--msp-font)}
+.msp-brand{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;padding:18px 18px 14px}
+.msp-brand b{display:block;font-weight:800;font-size:17px;line-height:1.1}
+.msp-brand small{display:block;color:#A9CFD2;font-size:12.5px}
+.msp-ring{width:18px;height:18px;border-radius:50%;flex:none;background:conic-gradient(#41B7B2 0 25%,#CF5C4E 0 50%,#66AA6E 0 75%,#7C3781 0)}
+.msp-gt{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#A9CFD2;padding:14px 18px 4px}
+.msp-item{display:flex;align-items:center;gap:8px;color:#E6F2F3;text-decoration:none;font-size:15px;padding:8px 18px;border-left:3px solid transparent}
 .msp-item:hover{background:rgba(255,255,255,.07);color:#fff}
-.msp-item.on{background:rgba(50,191,194,.16);border-left-color:var(--t);color:#fff;font-weight:700}
-.msp-lock{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--d);background:var(--m);border-radius:99px;padding:1px 8px}
-.msp-foot{font-size:12px;color:#9db8c0;padding:16px 18px;line-height:1.4}
-.msp-item:focus-visible,.msp-brand:focus-visible{outline:3px solid var(--t);outline-offset:-3px}
+.msp-item.on{background:rgba(65,183,178,.18);border-left-color:var(--msp-teal);color:#fff;font-weight:700}
+.msp-tag{margin-left:auto;font-size:11px;font-weight:800;color:var(--msp-navy);background:#BFE6E4;border-radius:99px;padding:1px 8px}
+.msp-ext{margin-left:auto;font-size:13px;color:#A9CFD2}
+.msp-foot{font-size:12px;color:#9DB8BC;padding:16px 18px;line-height:1.4}
+.msp-item:focus-visible,.msp-brand:focus-visible{outline:3px solid var(--msp-teal);outline-offset:-3px}
 @media (min-width:1024px){
-  .msp-shell{position:fixed;left:0;top:0;bottom:0;width:240px;overflow-y:auto;display:flex;flex-direction:column}
+  .msp-shell{position:fixed;left:0;top:0;bottom:0;width:var(--msp-side);overflow-y:auto;display:flex;flex-direction:column}
   .msp-groups{flex:1}
-  body.msp-has-shell{padding-left:240px}
 }
 @media (max-width:1023.98px){
-  .msp-shell{position:sticky;top:0;display:flex;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .msp-shell{position:sticky;top:0;display:flex;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
   .msp-shell::-webkit-scrollbar{display:none}
-  .msp-brand{padding:10px 12px;flex:none}.msp-brand small{display:none}.msp-brand b{font-size:14px}
-  .msp-groups{display:flex;gap:2px;padding-right:12px}
-  .msp-group{display:flex;align-items:center}
-  .msp-gt{display:none}
-  .msp-item{border-left:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 11px;font-size:14.5px}
-  .msp-item.on{border-bottom-color:var(--t)}
-  .msp-lock{margin-left:4px}
-  .msp-foot{display:none}
+  .msp-brand{padding:11px 12px;flex:none}.msp-brand small{display:none}.msp-brand b{font-size:14.5px}
+  .msp-groups{display:flex;gap:2px;padding-right:12px}.msp-group{display:flex;align-items:center}.msp-gt,.msp-foot{display:none}
+  .msp-item{border-left:0;border-bottom:3px solid transparent;padding:12px 11px;font-size:14.5px}
+  .msp-item.on{border-bottom-color:var(--msp-teal)}.msp-tag,.msp-ext{margin-left:4px}
 }
-@media print{.msp-shell{display:none!important}body.msp-has-shell{padding-left:0!important}}
+@media print{.msp-shell{display:none!important}body.msp{padding-left:0!important;background:#fff}}

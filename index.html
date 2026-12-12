@@ -5,28 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>MSP Nepal · working space</title>
-<!-- Front door of the MSP roll-out in Nepal (owner decision, 12 Dec 2026): one address, one menu (shell/menu.js). -->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/base.css">
-<script src="https://msp-nepal.github.io/shell/menu.js" defer></script>
+<!-- Front door of the MSP roll-out in Nepal (owner decision, 12 Dec 2026): one address, one look (shell/shell.css), one menu (shell/menu.js). -->
+<link rel="stylesheet" href="https://msp-nepal.github.io/shell/shell.css">
+<style>
+a.tile{display:block;text-decoration:none;color:var(--msp-ink);border-top:5px solid var(--c);border-radius:16px}
+a.tile:hover{box-shadow:0 1px 2px rgba(10,36,45,.05),0 10px 26px rgba(10,36,45,.12)}
+a.tile p{margin:4px 0 0;color:var(--msp-mute);font-size:15px}
+a.tile .go{display:inline-flex;gap:6px;align-items:center;margin-top:10px;font-weight:800;color:var(--msp-navy);font-size:14.5px}
+</style>
 </head>
-<body>
-<main>
-  <div class="kick">IASC MHPSS Minimum Service Package · Nepal</div>
-  <h1>MSP roll-out in Nepal</h1>
-  <p class="lead">One place for the trainings, the treasure hunt and the Nepali translation review of the MHPSS Minimum Service Package in Nepal. A working space for facilitators and partners, not an official IASC site.</p>
-
-  <div class="grid">
-    <a class="card" style="--c:#1671B9" href="/treasure-hunt/scoreboard.html"><h2>Treasure hunt</h2><p>One hunt for every session. Groups play on their phones; scores show at once on the live board.</p><span class="go">Live scores →</span></a>
-    <a class="card" style="--c:#068674" href="/tot/tot1/fg-927dca010a/"><h2>ToT 1 · 9–11 Dec 2026</h2><p>Session guide of the first training of trainers, Nagarkot, organised by CMC-Nepal.</p><span class="go">Session guide →</span></a>
-    <a class="card" style="--c:#913694" href="/nepali-review/"><h2>Nepali translation</h2><p>Review space for the Nepali drafts of the MSP, one page per document.</p><span class="go">Review space →</span></a>
-    <a class="card" style="--c:#2B9FD2" href="/links.html"><h2>Links &amp; QR codes</h2><p>Every participant link with its QR code, ready to show or print.</p><span class="go">Open →</span></a>
+<body class="msp">
+<script src="https://msp-nepal.github.io/shell/menu.js"></script>
+<main class="msp-main">
+  <span class="msp-eyebrow">IASC MHPSS Minimum Service Package · Nepal</span>
+  <h1 class="msp-h1">MSP roll-out in Nepal</h1>
+  <p class="msp-lead">One place for the trainings, the treasure hunt and the Nepali translation review of the MHPSS Minimum Service Package in Nepal. A working space for facilitators and partners, not an official IASC site.</p>
+  <div class="msp-grid">
+    <a class="msp-card tile" style="--c:#41B7B2" href="/treasure-hunt/scoreboard.html"><h2 class="msp-h2">Treasure hunt</h2><p>One hunt for every session. Groups play on their phones; scores show at once on the live board.</p><span class="go">Live scores →</span></a>
+    <a class="msp-card tile" style="--c:#66AA6E" href="/links.html#tot1"><h2 class="msp-h2">ToT 1 · 9–11 Dec 2026</h2><p>First training of trainers, Nagarkot, organised by CMC-Nepal: forms, session guide and results.</p><span class="go">Open →</span></a>
+    <a class="msp-card tile" style="--c:#7C3781" href="/nepali-review/" target="_blank" rel="noopener"><h2 class="msp-h2">Nepali translation</h2><p>Review space for the Nepali drafts of the MSP, one page per document.</p><span class="go">Review space ↗</span></a>
+    <a class="msp-card tile" style="--c:#CF5C4E" href="/links.html"><h2 class="msp-h2">Links &amp; QR codes</h2><p>Every participant link with its QR code, ready to show or print.</p><span class="go">Open →</span></a>
   </div>
-
-  <div class="sec"><h2>For the organisers</h2><p class="note">These pages ask for sign-in.</p></div>
-  <div class="grid">
-    <a class="card" style="--c:#1A497D" href="/tot/tot1/desk/"><h2>Registration desk · ToT 1</h2><p>Registrations, daily check-ins, pre/post scores and M&amp;E downloads.</p><span class="go">Open <span class="pill">sign-in</span></span></a>
+  <div class="msp-sec"><h2 class="msp-h2">For the organisers</h2><p class="msp-note" style="margin:0">These pages ask for sign-in.</p></div>
+  <div class="msp-grid">
+    <a class="msp-card tile" style="--c:#0A242D" href="/tot/tot1/desk/"><h2 class="msp-h2">Registration desk · ToT 1</h2><p>Registrations, daily check-ins, pre/post scores and M&amp;E downloads.</p><span class="go">Open <span class="msp-pill">sign-in</span></span></a>
   </div>
 </main>
 </body>
