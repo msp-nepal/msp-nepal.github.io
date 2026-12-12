@@ -5,20 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Links &amp; QR codes · MSP Nepal</title>
-<!-- Every participant link with its QR code (12 Dec 2026). One list below (LINKS); QR codes are drawn in the browser. -->
+<!-- Every participant link as a QR card (12 Dec 2026), built on the printed ToT 1 QR cards (Build Scripts/Print Codes/build_qr_cards.py):
+     ring stripe, MSP logo, title band, large QR in a framed box, "scan with your phone camera", numbered steps.
+     Screen: a grid of cards. Print: one card per A4 page ("Print all cards") or a single card ("Print this card"). -->
 <link rel="stylesheet" href="https://msp-nepal.github.io/shell/shell.css">
+<link rel="icon" type="image/svg+xml" href="https://msp-nepal.github.io/shell/msp-logo.svg">
 <style>
-.qr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start}
-.qr .code{width:120px;height:120px;background:#fff;border:1px solid var(--msp-line);border-radius:10px;padding:6px}
-.qr .code svg{width:100%;height:100%;display:block}
-.qr h3{font-size:16.5px;font-weight:800;margin:0;color:var(--msp-navy)}
-.qr .who{font-size:14px;color:var(--msp-mute);margin:2px 0 6px}
-.qr .url{font-size:13px;word-break:break-all;color:var(--msp-teal-d)}
-.qr .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.qr .acts .msp-btn{min-height:32px;padding:3px 12px;font-size:13.5px}
-.tools{margin:0 0 6px}
-@media (max-width:420px){.qr{grid-template-columns:96px minmax(0,1fr)}.qr .code{width:96px;height:96px}}
-@media print{.tools,.qr .acts{display:none}.msp-card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}.msp-main{padding:0}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.qc{position:relative;display:flex;flex-direction:column;background:#fff;border:2px solid var(--a);border-radius:18px;padding:16px 18px 14px;box-shadow:0 6px 18px rgba(10,36,45,.06)}
+.qc .stripe{display:flex;gap:4px;margin:0 0 12px}.qc .stripe i{flex:1;height:5px;border-radius:3px}
+.qc .stripe i:nth-child(1){background:#41B7B2}.qc .stripe i:nth-child(2){background:#CF5C4E}.qc .stripe i:nth-child(3){background:#66AA6E}.qc .stripe i:nth-child(4){background:#7C3781}
+.qc .hd{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.qc .hd img{width:40px;height:40px;flex:none}
+.qc .lab{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--a2,var(--a));line-height:1.3}
+.qc .ban{position:relative;background:var(--t);border-radius:12px;padding:12px 14px 12px 22px;margin:0 0 14px;min-height:64px;display:flex;align-items:center}
+.qc .ban::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:12px 0 0 12px;background:var(--a)}
+.qc .ban h3{margin:0;font-size:19px;line-height:1.2;font-weight:800;color:var(--msp-navy)}
+.qc .who{font-size:13.5px;color:var(--msp-mute);margin:-8px 0 12px}
+.qc .box{align-self:center;background:#fff;border:3px solid var(--a);border-radius:14px;padding:10px;width:210px;height:210px}
+.qc .box svg{display:block;width:100%;height:100%}
+.qc .scan{text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.09em;color:var(--a2,var(--a));margin:10px 0 12px}
+.qc ol{list-style:none;margin:0 0 12px;padding:10px 12px;background:var(--t);border-radius:12px;counter-reset:s}
+.qc ol li{counter-increment:s;position:relative;padding:3px 0 3px 32px;font-size:14px;color:var(--msp-navy);line-height:1.35}
+.qc ol li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--a);color:#fff;font-weight:800;font-size:12.5px;display:grid;place-items:center}
+.qc .url{font-size:12.5px;color:var(--msp-mute);word-break:break-all;text-align:center;margin:0 0 10px}
+.qc .acts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.qc .acts .msp-btn{min-height:34px;padding:4px 13px;font-size:13.5px}
+.qc .ft{display:none}
+@media (max-width:420px){.qc .box{width:190px;height:190px}}
+@page{size:A4;margin:12mm}
+@media print{
+  body.msp{background:#fff}.msp-main{padding:0;max-width:none}
+  .msp-eyebrow,.msp-h1,.msp-lead,.tools,.msp-sec,.qc .acts{display:none!important}
+  .cards{display:block}
+  .qc{break-after:page;page-break-after:always;border-width:2.5px;box-shadow:none;min-height:270mm;padding:14mm 14mm 10mm;justify-content:flex-start}
+  .qc:last-child{break-after:auto;page-break-after:auto}
+  .qc .hd img{width:64px;height:64px}.qc .lab{font-size:14px}
+  .qc .ban{min-height:90px;margin-bottom:10mm}.qc .ban h3{font-size:30px;text-align:center;width:100%}
+  .qc .who{font-size:15px;text-align:center;margin:-6mm 0 8mm}
+  .qc .box{width:105mm;height:105mm;padding:4mm}
+  .qc .scan{font-size:14px;margin:6mm 0 8mm}
+  .qc ol{padding:5mm 6mm}.qc ol li{font-size:15px;padding-left:40px}.qc ol li::before{width:26px;height:26px;font-size:14px}
+  .qc .url{font-size:13px;margin-top:4mm}
+  .qc .ft{display:block;margin-top:auto;text-align:center;font-size:11px;color:var(--msp-navy)}
+  body.one .qc:not(.pick),body.one .msp-sec{display:none!important}
+  body.one .qc.pick{break-after:auto}
+}
 </style>
 </head>
 <body class="msp">
@@ -26,34 +59,52 @@
 <main class="msp-main">
   <span class="msp-eyebrow">MSP Nepal</span>
   <h1 class="msp-h1">Links &amp; QR codes</h1>
-  <p class="msp-lead">Every link participants need, with its QR code. Show a code on screen or print this page.</p>
-  <div class="tools"><button type="button" class="msp-btn" onclick="window.print()">Print this page</button></div>
+  <p class="msp-lead">Every link participants need, as a QR card. Show a card on screen, or print it: each card fills one A4 page.</p>
+  <div class="tools"><button type="button" class="msp-btn on" id="printAll">Print all cards</button><span class="msp-note">One card per page. To print one card only, use “Print this card”.</span></div>
   <div id="groups"></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 "use strict";
-var O="https://msp-nepal.github.io";
-/* [section id, section title, note, [[title, who uses it, path]]] */
+var O="https://msp-nepal.github.io", LOGO=O+"/shell/msp-logo.svg";
+var ACC=[["#41B7B2","#E4F4F3","#1E857F"],["#CF5C4E","#F9E4E1","#A8463B"],["#66AA6E","#E3F2E4","#3E7A45"],["#7C3781","#EFE3F2","#7C3781"]];
+var STEP={form:["Scan the code with a phone camera. The page opens in the browser; no sign-in is needed.","Fill in the form and press Send."],
+  hunt:["One phone per group scans the code.","Search the MSP together, answer, then press Submit: your score shows at once."],
+  board:["Open on the facilitator’s laptop and show it on the projector.","Scores appear as groups submit."],
+  read:["Scan the code with a phone camera.","The page opens in the browser."]};
+/* [section id, section title, label on the card, note, [[title, who uses it, path, steps]]] */
 var LINKS=[
- ["hunt","Treasure hunt","One hunt for every session. Each session gets its own link from the facilitators.",[
-  ["Treasure hunt · practice","Groups, one phone per group (practice: scores stay on the phone)","/treasure-hunt/"],
-  ["Live scores","Facilitators, on the projector","/treasure-hunt/scoreboard.html"]]],
- ["tot1","ToT 1 · 9–11 December 2026","Forms of the first training of trainers, Nagarkot.",[
-  ["Registration and daily check-in","Each participant, every day","/treasure-hunt/tot1/survey.html?f=reg"],
-  ["Pre-workshop survey","Each participant, before the first session","/treasure-hunt/tot1/survey.html?f=pre"],
-  ["Post-workshop survey","Each participant, after the last session","/treasure-hunt/tot1/survey.html?f=post"],
-  ["Workshop evaluation","Each participant, anonymous","/treasure-hunt/tot1/survey.html?f=eval"],
-  ["Session guide","Facilitators","/tot/tot1/fg-927dca010a/"]]],
- ["translation","Nepali translation","",[
-  ["Nepali review space","Reviewers named by CMC-Nepal","/nepali-review/"]]]
+ ["hunt","Treasure hunt","Treasure hunt","One hunt for every session. Each session gets its own link from the facilitators.",[
+  ["Treasure hunt","Groups, one phone per group (practice round)","/treasure-hunt/","hunt"],
+  ["Live scores","Facilitators, on the projector","/treasure-hunt/scoreboard.html","board"]]],
+ ["tot1","ToT 1 · 9–11 December 2026","ToT 1 · Nagarkot · 9–11 Dec 2026","Forms of the first training of trainers.",[
+  ["Registration and daily check-in","Each participant, every day","/treasure-hunt/tot1/survey.html?f=reg","form"],
+  ["Pre-workshop survey","Each participant, before the first session","/treasure-hunt/tot1/survey.html?f=pre","form"],
+  ["Post-workshop survey","Each participant, after the last session","/treasure-hunt/tot1/survey.html?f=post","form"],
+  ["Workshop evaluation","Each participant · anonymous","/treasure-hunt/tot1/survey.html?f=eval","form"],
+  ["Session guide","Facilitators","/tot/tot1/fg-927dca010a/","read"]]],
+ ["translation","Nepali translation","Nepali translation of the MSP","",[
+  ["Nepali review space","Reviewers named by CMC-Nepal","/nepali-review/","read"]]]
 ];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function qr(url){try{var q=qrcode(0,"M");q.addData(url);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true});}catch(e){return "";}}
+function qr(url){try{var q=qrcode(0,"M");q.addData(url);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true});}catch(e){return "";}}
+var k=0;
 document.getElementById("groups").innerHTML=LINKS.map(function(g){
-  return '<section class="msp-sec" id="'+g[0]+'"><h2 class="msp-h2">'+esc(g[1])+'</h2>'+(g[2]?'<p class="msp-note" style="margin:0">'+esc(g[2])+'</p>':'')+'</section><div class="msp-grid">'+g[3].map(function(l){var u=O+l[2];
-    return '<div class="msp-card"><div class="qr"><div class="code">'+qr(u)+'</div><div><h3>'+esc(l[0])+'</h3><div class="who">'+esc(l[1])+'</div><div class="url">'+esc(u.replace("https://",""))+'</div><div class="acts"><a class="msp-btn" href="'+esc(u)+'">Open</a><button type="button" class="msp-btn" data-u="'+esc(u)+'">Copy link</button></div></div></div></div>';}).join("")+'</div>';}).join("");
+  return '<section class="msp-sec" id="'+g[0]+'"><h2 class="msp-h2">'+esc(g[1])+'</h2>'+(g[3]?'<p class="msp-note" style="margin:0">'+esc(g[3])+'</p>':'')+'</section><div class="cards">'+g[4].map(function(l){
+    var a=ACC[k++%4],u=O+l[2];
+    return '<article class="qc" style="--a:'+a[0]+';--t:'+a[1]+';--a2:'+a[2]+'">'+
+      '<div class="stripe"><i></i><i></i><i></i><i></i></div>'+
+      '<div class="hd"><img src="'+LOGO+'" alt="MHPSS MSP logo" width="40" height="40"><span class="lab">'+esc(g[2])+'</span></div>'+
+      '<div class="ban"><h3>'+esc(l[0])+'</h3></div><div class="who">'+esc(l[1])+'</div>'+
+      '<div class="box">'+qr(u)+'</div><div class="scan">SCAN WITH YOUR PHONE CAMERA</div>'+
+      '<ol>'+STEP[l[3]].map(function(s){return '<li>'+esc(s)+'</li>';}).join("")+'</ol>'+
+      '<div class="url">'+esc(u.replace("https://",""))+'</div>'+
+      '<div class="acts"><a class="msp-btn" href="'+esc(u)+'" target="_blank" rel="noopener">Open</a><button type="button" class="msp-btn" data-u="'+esc(u)+'">Copy link</button><button type="button" class="msp-btn" data-p>Print this card</button></div>'+
+      '<div class="ft">MSP roll-out in Nepal · msp-nepal.github.io · Working space, not an official IASC site</div></article>';}).join("")+'</div>';}).join("");
 Array.prototype.forEach.call(document.querySelectorAll("button[data-u]"),function(b){b.onclick=function(){var u=b.getAttribute("data-u");(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy link";},1500);}).catch(function(){prompt("Copy this link",u);});};});
+Array.prototype.forEach.call(document.querySelectorAll("button[data-p]"),function(b){b.onclick=function(){var c=b.closest(".qc");c.classList.add("pick");document.body.classList.add("one");window.print();};});
+window.addEventListener("afterprint",function(){document.body.classList.remove("one");Array.prototype.forEach.call(document.querySelectorAll(".qc.pick"),function(c){c.classList.remove("pick");});});
+document.getElementById("printAll").onclick=function(){document.body.classList.remove("one");window.print();};
 if(location.hash){var t=document.querySelector(location.hash);if(t)t.scrollIntoView();}
 </script>
 </body>
