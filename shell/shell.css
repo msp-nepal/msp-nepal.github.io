@@ -1,0 +1,32 @@
+/* MSP Nepal shell: left menu on wide screens, one scrollable row on phones. MSP palette, no gold. */
+.msp-shell{--d:#00313C;--b:#1671B9;--t:#32BFC2;--m:#9fdcf3;font-family:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;background:var(--d);color:#fff;z-index:50;box-sizing:border-box}
+.msp-shell *{box-sizing:border-box}
+.msp-brand{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;padding:16px 18px}
+.msp-brand b{display:block;font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:17px;line-height:1.1}
+.msp-brand small{display:block;color:var(--m);font-size:12.5px}
+.msp-dot{width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,#1671B9 0 50%,#32BFC2 50% 100%);flex:none}
+.msp-gt{font-family:"Oswald","Arial Narrow",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--m);padding:12px 18px 4px}
+.msp-item{display:flex;align-items:center;gap:8px;color:#e6f2f5;text-decoration:none;font-size:15.5px;padding:8px 18px;border-left:3px solid transparent}
+.msp-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.msp-item.on{background:rgba(50,191,194,.16);border-left-color:var(--t);color:#fff;font-weight:700}
+.msp-lock{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--d);background:var(--m);border-radius:99px;padding:1px 8px}
+.msp-foot{font-size:12px;color:#9db8c0;padding:16px 18px;line-height:1.4}
+.msp-item:focus-visible,.msp-brand:focus-visible{outline:3px solid var(--t);outline-offset:-3px}
+@media (min-width:1024px){
+  .msp-shell{position:fixed;left:0;top:0;bottom:0;width:240px;overflow-y:auto;display:flex;flex-direction:column}
+  .msp-groups{flex:1}
+  body.msp-has-shell{padding-left:240px}
+}
+@media (max-width:1023.98px){
+  .msp-shell{position:sticky;top:0;display:flex;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .msp-shell::-webkit-scrollbar{display:none}
+  .msp-brand{padding:10px 12px;flex:none}.msp-brand small{display:none}.msp-brand b{font-size:14px}
+  .msp-groups{display:flex;gap:2px;padding-right:12px}
+  .msp-group{display:flex;align-items:center}
+  .msp-gt{display:none}
+  .msp-item{border-left:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 11px;font-size:14.5px}
+  .msp-item.on{border-bottom-color:var(--t)}
+  .msp-lock{margin-left:4px}
+  .msp-foot{display:none}
+}
+@media print{.msp-shell{display:none!important}body.msp-has-shell{padding-left:0!important}}
