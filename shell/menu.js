@@ -57,7 +57,9 @@
     nav.appendChild(el("div", "msp-foot", "Roll-out of the IASC MHPSS Minimum Service Package in Nepal. Not an official IASC site."));
     document.body.insertBefore(nav, document.body.firstChild);
     document.body.classList.add("msp-has-shell");
-    var on = nav.querySelector(".msp-item.on"); if (on && on.scrollIntoView && window.innerWidth < 1024) { try { on.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {} }
+    var on = nav.querySelector(".msp-item.on");
+    /* phones: bring the current item into view in the top row */
+    if (on && window.innerWidth < 1024) { setTimeout(function () { nav.scrollLeft = Math.max(0, on.offsetLeft - 60); }, 50); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 })();
