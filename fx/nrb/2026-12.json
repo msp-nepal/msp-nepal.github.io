@@ -2084,6 +2084,145 @@
      "unit": 1
     }
    }
+  },
+  "2026-12-16": {
+   "date": "2026-12-16",
+   "modified_on": "2026-12-15 16:01:23",
+   "published_on": "2026-12-16 00:00:50",
+   "rates": {
+    "AED": {
+     "buy": 39.99,
+     "name": "UAE Dirham",
+     "sell": 40.16,
+     "unit": 1
+    },
+    "AUD": {
+     "buy": 94.69,
+     "name": "Australian Dollar",
+     "sell": 95.07,
+     "unit": 1
+    },
+    "BHD": {
+     "buy": 389.6,
+     "name": "Bahrain Dinar",
+     "sell": 391.19,
+     "unit": 1
+    },
+    "CAD": {
+     "buy": 101.82,
+     "name": "Canadian Dollar",
+     "sell": 102.24,
+     "unit": 1
+    },
+    "CHF": {
+     "buy": 169.28,
+     "name": "Swiss Franc",
+     "sell": 169.97,
+     "unit": 1
+    },
+    "CNY": {
+     "buy": 21.93,
+     "name": "Chinese Yuan",
+     "sell": 22.02,
+     "unit": 1
+    },
+    "DKK": {
+     "buy": 21.11,
+     "name": "Danish Kroner",
+     "sell": 21.19,
+     "unit": 1
+    },
+    "EUR": {
+     "buy": 157.78,
+     "name": "European Euro",
+     "sell": 158.43,
+     "unit": 1
+    },
+    "GBP": {
+     "buy": 188.61,
+     "name": "UK Pound Sterling",
+     "sell": 189.38,
+     "unit": 1
+    },
+    "HKD": {
+     "buy": 18.75,
+     "name": "Hong Kong Dollar",
+     "sell": 18.83,
+     "unit": 1
+    },
+    "INR": {
+     "buy": 160.0,
+     "name": "Indian Rupee",
+     "sell": 160.15,
+     "unit": 100
+    },
+    "JPY": {
+     "buy": 9.08,
+     "name": "Japanese Yen",
+     "sell": 9.11,
+     "unit": 10
+    },
+    "KRW": {
+     "buy": 10.97,
+     "name": "South Korean Won",
+     "sell": 11.01,
+     "unit": 100
+    },
+    "KWD": {
+     "buy": 473.92,
+     "name": "Kuwaity Dinar",
+     "sell": 475.85,
+     "unit": 1
+    },
+    "MYR": {
+     "buy": 35.14,
+     "name": "Malaysian Ringgit",
+     "sell": 35.28,
+     "unit": 1
+    },
+    "OMR": {
+     "buy": 381.52,
+     "name": "Omani Rial",
+     "sell": 383.08,
+     "unit": 1
+    },
+    "QAR": {
+     "buy": 40.29,
+     "name": "Qatari Riyal",
+     "sell": 40.45,
+     "unit": 1
+    },
+    "SAR": {
+     "buy": 39.13,
+     "name": "Saudi Arabian Riyal",
+     "sell": 39.29,
+     "unit": 1
+    },
+    "SEK": {
+     "buy": 13.92,
+     "name": "Swedish Kroner",
+     "sell": 13.98,
+     "unit": 1
+    },
+    "SGD": {
+     "buy": 112.96,
+     "name": "Singapore Dollar",
+     "sell": 113.42,
+     "unit": 1
+    },
+    "THB": {
+     "buy": 4.32,
+     "name": "Thai Baht",
+     "sell": 4.34,
+     "unit": 1
+    },
+    "USD": {
+     "buy": 146.89,
+     "name": "U.S. Dollar",
+     "sell": 147.49,
+     "unit": 1
+    }
+   }
   }
  },
  "source": {
