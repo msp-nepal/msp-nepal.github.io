@@ -1,18 +1,18 @@
 {
- "date": "2026-12-25",
- "fetched_at": "2026-12-25 04:52 NPT",
- "published_on": "2026-12-25 00:00:08",
+ "date": "2026-12-26",
+ "fetched_at": "2026-12-26 04:49 NPT",
+ "published_on": "2026-12-26 00:00:47",
  "rates": {
   "AED": {
-   "buy": 40.4,
+   "buy": 40.41,
    "name": "UAE Dirham",
    "sell": 40.57,
    "unit": 1
   },
   "AUD": {
-   "buy": 96.69,
+   "buy": 96.81,
    "name": "Australian Dollar",
-   "sell": 97.08,
+   "sell": 97.2,
    "unit": 1
   },
   "BHD": {
@@ -22,39 +22,39 @@
    "unit": 1
   },
   "CAD": {
-   "buy": 103.32,
+   "buy": 103.47,
    "name": "Canadian Dollar",
-   "sell": 103.74,
+   "sell": 103.89,
    "unit": 1
   },
   "CHF": {
-   "buy": 171.51,
+   "buy": 171.97,
    "name": "Swiss Franc",
-   "sell": 172.2,
+   "sell": 172.66,
    "unit": 1
   },
   "CNY": {
-   "buy": 22.22,
+   "buy": 22.21,
    "name": "Chinese Yuan",
-   "sell": 22.31,
+   "sell": 22.3,
    "unit": 1
   },
   "DKK": {
-   "buy": 21.21,
+   "buy": 21.25,
    "name": "Danish Kroner",
-   "sell": 21.29,
+   "sell": 21.33,
    "unit": 1
   },
   "EUR": {
-   "buy": 158.53,
+   "buy": 158.77,
    "name": "European Euro",
-   "sell": 159.17,
+   "sell": 159.41,
    "unit": 1
   },
   "GBP": {
-   "buy": 189.5,
+   "buy": 189.89,
    "name": "UK Pound Sterling",
-   "sell": 190.27,
+   "sell": 190.66,
    "unit": 1
   },
   "HKD": {
@@ -70,15 +70,15 @@
    "unit": 100
   },
   "JPY": {
-   "buy": 9.16,
+   "buy": 9.17,
    "name": "Japanese Yen",
-   "sell": 9.2,
+   "sell": 9.21,
    "unit": 10
   },
   "KRW": {
-   "buy": 11.11,
+   "buy": 11.12,
    "name": "South Korean Won",
-   "sell": 11.16,
+   "sell": 11.17,
    "unit": 100
   },
   "KWD": {
@@ -102,7 +102,7 @@
   "QAR": {
    "buy": 40.71,
    "name": "Qatari Riyal",
-   "sell": 40.88,
+   "sell": 40.87,
    "unit": 1
   },
   "SAR": {
@@ -112,21 +112,21 @@
    "unit": 1
   },
   "SEK": {
-   "buy": 14.12,
+   "buy": 14.14,
    "name": "Swedish Kroner",
-   "sell": 14.18,
+   "sell": 14.2,
    "unit": 1
   },
   "SGD": {
-   "buy": 114.19,
+   "buy": 114.23,
    "name": "Singapore Dollar",
-   "sell": 114.66,
+   "sell": 114.69,
    "unit": 1
   },
   "THB": {
-   "buy": 4.37,
+   "buy": 4.36,
    "name": "Thai Baht",
-   "sell": 4.39,
+   "sell": 4.38,
    "unit": 1
   },
   "USD": {
