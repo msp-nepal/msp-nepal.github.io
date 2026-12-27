@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27",
- "fetched_at": "2026-12-27 03:54 NPT",
- "published_on": "2026-12-27 00:00:14",
+ "date": "2026-12-28",
+ "fetched_at": "2026-12-28 04:15 NPT",
+ "published_on": "2026-12-28 00:00:40",
  "rates": {
   "AED": {
    "buy": 40.41,
@@ -52,9 +52,9 @@
    "unit": 1
   },
   "GBP": {
-   "buy": 189.89,
+   "buy": 189.94,
    "name": "UK Pound Sterling",
-   "sell": 190.66,
+   "sell": 190.71,
    "unit": 1
   },
   "HKD": {
@@ -70,15 +70,15 @@
    "unit": 100
   },
   "JPY": {
-   "buy": 9.17,
+   "buy": 9.16,
    "name": "Japanese Yen",
-   "sell": 9.21,
+   "sell": 9.2,
    "unit": 10
   },
   "KRW": {
-   "buy": 11.12,
+   "buy": 11.13,
    "name": "South Korean Won",
-   "sell": 11.17,
+   "sell": 11.18,
    "unit": 100
   },
   "KWD": {
@@ -112,21 +112,21 @@
    "unit": 1
   },
   "SEK": {
-   "buy": 14.14,
+   "buy": 14.13,
    "name": "Swedish Kroner",
-   "sell": 14.2,
+   "sell": 14.19,
    "unit": 1
   },
   "SGD": {
-   "buy": 114.23,
+   "buy": 114.26,
    "name": "Singapore Dollar",
-   "sell": 114.69,
+   "sell": 114.73,
    "unit": 1
   },
   "THB": {
    "buy": 4.36,
    "name": "Thai Baht",
-   "sell": 4.38,
+   "sell": 4.37,
    "unit": 1
   },
   "USD": {
