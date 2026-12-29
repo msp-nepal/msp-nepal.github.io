@@ -1,66 +1,66 @@
 {
- "date": "2026-12-29",
- "fetched_at": "2026-12-29 07:45 NPT",
- "published_on": "2026-12-29 00:00:02",
+ "date": "2026-12-30",
+ "fetched_at": "2026-12-30 05:32 NPT",
+ "published_on": "2026-12-30 00:00:47",
  "rates": {
   "AED": {
-   "buy": 40.65,
+   "buy": 40.68,
    "name": "UAE Dirham",
-   "sell": 40.81,
+   "sell": 40.84,
    "unit": 1
   },
   "AUD": {
-   "buy": 96.95,
+   "buy": 97.47,
    "name": "Australian Dollar",
-   "sell": 97.34,
+   "sell": 97.86,
    "unit": 1
   },
   "BHD": {
-   "buy": 395.97,
+   "buy": 396.29,
    "name": "Bahrain Dinar",
-   "sell": 397.56,
+   "sell": 397.88,
    "unit": 1
   },
   "CAD": {
-   "buy": 103.97,
+   "buy": 104.08,
    "name": "Canadian Dollar",
-   "sell": 104.39,
+   "sell": 104.5,
    "unit": 1
   },
   "CHF": {
-   "buy": 172.63,
+   "buy": 172.74,
    "name": "Swiss Franc",
-   "sell": 173.32,
+   "sell": 173.43,
    "unit": 1
   },
   "CNY": {
-   "buy": 22.34,
+   "buy": 22.39,
    "name": "Chinese Yuan",
-   "sell": 22.43,
+   "sell": 22.48,
    "unit": 1
   },
   "DKK": {
-   "buy": 21.34,
+   "buy": 21.33,
    "name": "Danish Kroner",
-   "sell": 21.43,
+   "sell": 21.42,
    "unit": 1
   },
   "EUR": {
-   "buy": 159.51,
+   "buy": 159.43,
    "name": "European Euro",
-   "sell": 160.15,
+   "sell": 160.07,
    "unit": 1
   },
   "GBP": {
-   "buy": 190.62,
+   "buy": 191.09,
    "name": "UK Pound Sterling",
-   "sell": 191.38,
+   "sell": 191.85,
    "unit": 1
   },
   "HKD": {
-   "buy": 19.05,
+   "buy": 19.06,
    "name": "Hong Kong Dollar",
-   "sell": 19.12,
+   "sell": 19.14,
    "unit": 1
   },
   "INR": {
@@ -70,69 +70,69 @@
    "unit": 100
   },
   "JPY": {
-   "buy": 9.17,
+   "buy": 9.18,
    "name": "Japanese Yen",
-   "sell": 9.2,
+   "sell": 9.22,
    "unit": 10
   },
   "KRW": {
-   "buy": 11.14,
+   "buy": 11.24,
    "name": "South Korean Won",
-   "sell": 11.18,
+   "sell": 11.28,
    "unit": 100
   },
   "KWD": {
-   "buy": 481.46,
+   "buy": 481.69,
    "name": "Kuwaity Dinar",
-   "sell": 483.39,
+   "sell": 483.62,
    "unit": 1
   },
   "MYR": {
-   "buy": 35.82,
+   "buy": 35.92,
    "name": "Malaysian Ringgit",
-   "sell": 35.97,
+   "sell": 36.07,
    "unit": 1
   },
   "OMR": {
-   "buy": 387.79,
+   "buy": 388.1,
    "name": "Omani Rial",
-   "sell": 389.35,
+   "sell": 389.66,
    "unit": 1
   },
   "QAR": {
-   "buy": 40.95,
+   "buy": 40.99,
    "name": "Qatari Riyal",
-   "sell": 41.12,
+   "sell": 41.15,
    "unit": 1
   },
   "SAR": {
-   "buy": 39.78,
+   "buy": 39.81,
    "name": "Saudi Arabian Riyal",
-   "sell": 39.94,
+   "sell": 39.97,
    "unit": 1
   },
   "SEK": {
-   "buy": 14.19,
+   "buy": 14.22,
    "name": "Swedish Kroner",
-   "sell": 14.25,
+   "sell": 14.28,
    "unit": 1
   },
   "SGD": {
-   "buy": 114.73,
+   "buy": 114.98,
    "name": "Singapore Dollar",
-   "sell": 115.19,
+   "sell": 115.44,
    "unit": 1
   },
   "THB": {
-   "buy": 4.38,
+   "buy": 4.4,
    "name": "Thai Baht",
-   "sell": 4.4,
+   "sell": 4.42,
    "unit": 1
   },
   "USD": {
-   "buy": 149.3,
+   "buy": 149.42,
    "name": "U.S. Dollar",
-   "sell": 149.9,
+   "sell": 150.02,
    "unit": 1
   }
  },
@@ -142,9 +142,9 @@
   "url": "https://www.nrb.org.np/forex/"
  },
  "usd": {
-  "buy": 149.3,
+  "buy": 149.42,
   "name": "U.S. Dollar",
-  "sell": 149.9,
+  "sell": 150.02,
   "unit": 1
  }
 }
